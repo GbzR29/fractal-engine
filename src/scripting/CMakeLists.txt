@@ -1,5 +1,5 @@
 # src/scripting/CMakeLists.txt
 
-if (FE_ENABLE_LUA)
-    target_sources(FractalEngineLib PRIVATE ScriptEngine.cpp)
-endif()
+# Sempre compilado: com FE_ENABLE_LUA=OFF o arquivo vira stubs (#ifdef interno),
+# e o Application continua linkando LuaScriptEngine.
+target_sources(FractalEngineLib PRIVATE ScriptEngine.cpp)

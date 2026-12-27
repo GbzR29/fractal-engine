@@ -21,6 +21,14 @@ static Vertex makeVert(glm::vec3 pos, glm::vec3 nrm, glm::vec2 uv,
     return v;
 }
 
+std::shared_ptr<Model> PrimitiveMesh::byName(const std::string& name)
+{
+    if (name == "Cube")   return cube();
+    if (name == "Sphere") return sphere();
+    if (name == "Plane")  return plane();
+    return nullptr;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 std::shared_ptr<Model> PrimitiveMesh::cube()
 {

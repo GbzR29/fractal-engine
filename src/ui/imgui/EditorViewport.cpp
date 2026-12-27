@@ -1,4 +1,5 @@
 #include "EditorViewport.hpp"
+#include "EditorIcons.hpp"
 #include "EditorTheme.hpp"
 #include <imgui.h>
 #include <imgui_internal.h>
@@ -56,12 +57,18 @@ void EditorViewport::Begin(float deltaTime)
 {
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, { 0.0f, 0.0f });
     ImGui::PushStyleColor(ImGuiCol_WindowBg, { 0.09f, 0.09f, 0.10f, 1.0f });
-    ImGui::Begin("Scene");
+    // Begin devolve false quando a aba está atrás de outra (Game, Script Editor).
+    // Sem esse teste o gizmo continuava pegando cliques "através" da aba Game.
+    m_Visible = ImGui::Begin(ICON_FA_CUBES "  Scene###Scene");
     ImGui::PopStyleColor();
     ImGui::PopStyleVar();
 
     m_WinPos  = ImGui::GetWindowPos();
-    m_Focused = ImGui::IsWindowFocused(ImGuiFocusedFlags_ChildWindows);
+    m_Focused = m_Visible && ImGui::IsWindowFocused(ImGuiFocusedFlags_ChildWindows);
+    if (!m_Visible) {
+        m_Hovered = false;
+        return;
+    }
 
     // ── Toolbar integrada ─────────────────────────────────────────────────────
     const float tbH = 30.0f;
@@ -72,7 +79,7 @@ void EditorViewport::Begin(float deltaTime)
         ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
     {
         const float btnH = 22.0f;
-        const float btnW = 56.0f;
+        const float btnW = 30.0f;
 
         auto ToolBtn = [&](const char* lbl, GizmoMode mode)
         {
@@ -100,9 +107,9 @@ void EditorViewport::Begin(float deltaTime)
             ImGui::SameLine(0, 3.0f);
         };
 
-        ToolBtn("Move",   GizmoMode::Translate);
-        ToolBtn("Rotate", GizmoMode::Rotate);
-        ToolBtn("Scale",  GizmoMode::Scale);
+        ToolBtn(ICON_FA_ARROWS_UP_DOWN_LEFT_RIGHT, GizmoMode::Translate);
+        ToolBtn(ICON_FA_ROTATE,                    GizmoMode::Rotate);
+        ToolBtn(ICON_FA_EXPAND,                    GizmoMode::Scale);
 
         // Info no lado direito
         char info[48];
@@ -146,9 +153,7 @@ void EditorViewport::Begin(float deltaTime)
         ImGui::EndDragDropTarget();
     }
 
-    // Câmera
-    if (m_Hovered || m_Focused)
-        m_Camera.OnUpdate(deltaTime);
+    m_Camera.OnUpdate(deltaTime, m_Hovered);
 
     // ImGuizmo — rect alinhado ao image area (abaixo da toolbar)
 #ifdef FE_HAS_IMGUIZMO
@@ -181,7 +186,11 @@ void EditorViewport::End()
 void EditorViewport::DrawGizmo(glm::mat4& transform)
 {
 #ifdef FE_HAS_IMGUIZMO
-    if ((m_Focused || m_Hovered) && !ImGui::IsAnyItemActive())
+    if (!m_Visible) return;
+
+    // Com o botão direito pressionado W/E são movimento da câmera, não troca de gizmo
+    if ((m_Focused || m_Hovered) && !ImGui::IsAnyItemActive()
+        && !ImGui::IsMouseDown(ImGuiMouseButton_Right))
     {
         if (ImGui::IsKeyPressed(ImGuiKey_W)) m_GizmoMode = GizmoMode::Translate;
         if (ImGui::IsKeyPressed(ImGuiKey_E)) m_GizmoMode = GizmoMode::Rotate;

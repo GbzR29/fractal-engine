@@ -1,4 +1,5 @@
 #include "GameViewport.hpp"
+#include "EditorIcons.hpp"
 #include "EditorTheme.hpp"
 #include <imgui.h>
 #include <glad/glad.h>
@@ -36,11 +37,12 @@ void GameViewport::Begin(bool isPlaying, bool isPaused,
 {
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, { 0.0f, 0.0f });
     ImGui::PushStyleColor(ImGuiCol_WindowBg, { 0.05f, 0.05f, 0.06f, 1.0f });
-    ImGui::Begin("Game");
+    const bool visible = ImGui::Begin(ICON_FA_GAMEPAD "  Game###Game");
     ImGui::PopStyleColor();
     ImGui::PopStyleVar();
 
-    m_Hovered = ImGui::IsWindowHovered();
+    m_Hovered = visible && ImGui::IsWindowHovered();
+    if (!visible) return;
 
     // Resize
     ImVec2 avail = ImGui::GetContentRegionAvail();
@@ -55,6 +57,7 @@ void GameViewport::Begin(bool isPlaying, bool isPaused,
     }
 
     // Imagem do FBO
+    const ImVec2 imagePos = ImGui::GetCursorScreenPos();
     ImGui::Image(
         (ImTextureID)(intptr_t)m_FBO.GetColorAttachment(),
         avail, { 0, 1 }, { 1, 0 }
@@ -74,76 +77,56 @@ void GameViewport::Begin(bool isPlaying, bool isPaused,
                     borderCol, 0.0f, 0, 2.5f);
     }
 
-    // ── Botões overlay centralizados no topo ──────────────────────────────────
-    const float btnW  = 60.0f;
+    // ── Botões centralizados no topo ──────────────────────────────────────────
+    // Desenhados dentro da própria janela "Game". Antes eram uma janela solta
+    // posicionada por cima, que continuava visível (e clicável) sobre a Scene
+    // quando a aba Game estava escondida.
+    const float btnW  = 34.0f;
     const float btnH  = 26.0f;
     const float gap   = 4.0f;
-    const float barW  = btnW * 3.0f + gap * 2.0f;
-    const float barH  = btnH + 10.0f;
-    const float barX  = wPos.x + (wSz.x - barW) * 0.5f;
-    const float barY  = wPos.y + 8.0f;
+    const float pad   = 5.0f;
+    const float barW  = btnW * 3.0f + gap * 2.0f + pad * 2.0f;
+    const float barH  = btnH + pad * 2.0f;
+    const ImVec2 barMin = { imagePos.x + (avail.x - barW) * 0.5f, imagePos.y + 8.0f };
 
-    ImGui::SetNextWindowPos({ barX, barY }, ImGuiCond_Always);
-    ImGui::SetNextWindowSize({ barW, barH });
-    ImGui::SetNextWindowBgAlpha(0.85f);
+    dl->AddRectFilled(barMin, { barMin.x + barW, barMin.y + barH }, IM_COL32(26, 26, 31, 235), 6.0f);
+    ImGui::SetCursorScreenPos({ barMin.x + pad, barMin.y + pad });
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, { gap, 0.0f });
 
-    ImGuiWindowFlags overlayFlags =
-        ImGuiWindowFlags_NoDecoration    |
-        ImGuiWindowFlags_NoMove          |
-        ImGuiWindowFlags_NoSavedSettings |
-        ImGuiWindowFlags_NoNav           |
-        ImGuiWindowFlags_NoBringToFrontOnFocus |
-        ImGuiWindowFlags_NoFocusOnAppearing;
+    // ── Play / Stop ───────────────────────────────────────────────────────────
+    ImGui::PushStyleColor(ImGuiCol_Button,
+        isPlaying ? ImVec4{ 0.70f, 0.15f, 0.15f, 1.0f } : EditorTheme::Color::Accent);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered,
+        isPlaying ? ImVec4{ 0.90f, 0.25f, 0.25f, 1.0f } : EditorTheme::Color::AccentHover);
+    if (ImGui::Button(isPlaying ? ICON_FA_STOP "##gStop" : ICON_FA_PLAY "##gPlay", { btnW, btnH }))
+        if (onPlay) onPlay();
+    ImGui::PopStyleColor(2);
+    ImGui::SetItemTooltip(isPlaying ? "Stop (Ctrl+P)" : "Play (Ctrl+P)");
+    ImGui::SameLine();
 
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 6.0f);
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,  { 5.0f, 5.0f });
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing,    { gap, 0.0f });
-    ImGui::PushStyleColor(ImGuiCol_WindowBg, { 0.10f, 0.10f, 0.12f, 0.92f });
+    // ── Pause ─────────────────────────────────────────────────────────────────
+    ImGui::BeginDisabled(!isPlaying);
+    ImGui::PushStyleColor(ImGuiCol_Button,
+        isPaused ? EditorTheme::Color::Warning : EditorTheme::Color::BgPanel);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
+    if (ImGui::Button(ICON_FA_PAUSE "##gPause", { btnW, btnH }))
+        if (onPause) onPause();
+    ImGui::PopStyleColor(2);
+    ImGui::SetItemTooltip(isPaused ? "Resume" : "Pause");
+    ImGui::EndDisabled();
+    ImGui::SameLine();
 
-    if (ImGui::Begin("##GameControls", nullptr, overlayFlags))
-    {
-        // ── Play / Stop ───────────────────────────────────────────────────────
-        ImGui::PushStyleColor(ImGuiCol_Button,
-            isPlaying ? ImVec4{ 0.70f, 0.15f, 0.15f, 1.0f }
-                      : EditorTheme::Color::Accent);
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered,
-            isPlaying ? ImVec4{ 0.90f, 0.25f, 0.25f, 1.0f }
-                      : EditorTheme::Color::AccentHover);
+    // ── Step ──────────────────────────────────────────────────────────────────
+    ImGui::BeginDisabled(!isPlaying || !isPaused);
+    ImGui::PushStyleColor(ImGuiCol_Button,        EditorTheme::Color::BgPanel);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
+    if (ImGui::Button(ICON_FA_FORWARD_STEP "##gStep", { btnW, btnH }))
+        if (onStop) onStop();   // reutilizado como Step
+    ImGui::PopStyleColor(2);
+    ImGui::SetItemTooltip("Avança um frame");
+    ImGui::EndDisabled();
 
-        if (ImGui::Button(isPlaying ? "Stop" : "Play", { btnW, btnH }))
-            if (onPlay) onPlay();
-
-        ImGui::PopStyleColor(2);
-        ImGui::SameLine();
-
-        // ── Pause ─────────────────────────────────────────────────────────────
-        ImGui::BeginDisabled(!isPlaying);
-        ImGui::PushStyleColor(ImGuiCol_Button,
-            isPaused ? EditorTheme::Color::Warning
-                     : EditorTheme::Color::BgPanel);
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
-
-        if (ImGui::Button(isPaused ? "Resume" : "Pause", { btnW, btnH }))
-            if (onPause) onPause();
-
-        ImGui::PopStyleColor(2);
-        ImGui::EndDisabled();
-        ImGui::SameLine();
-
-        // ── Step ──────────────────────────────────────────────────────────────
-        ImGui::BeginDisabled(!isPlaying || !isPaused);
-        ImGui::PushStyleColor(ImGuiCol_Button,        EditorTheme::Color::BgPanel);
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
-
-        if (ImGui::Button("Step", { btnW, btnH }))
-            if (onStop) onStop();   // reutilizado como Step por enquanto
-
-        ImGui::PopStyleColor(2);
-        ImGui::EndDisabled();
-    }
-    ImGui::End();
-    ImGui::PopStyleColor();
-    ImGui::PopStyleVar(3);
+    ImGui::PopStyleVar();
 
     // ── Mensagem quando parado ────────────────────────────────────────────────
     if (!isPlaying)

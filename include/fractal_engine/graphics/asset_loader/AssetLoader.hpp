@@ -35,8 +35,16 @@ public:
      */
     static void setAssetsRoot(std::filesystem::path root);
 
-    /// @return The currently configured assets root path.
+    /// @return The currently configured assets root path (the open project's assets/ folder).
     static const std::filesystem::path& assetsRoot();
+
+    /**
+     * @brief Folder with the engine's own files: shaders and editor fonts.
+     *        Defaults to the source tree's assets/ folder; FRACTAL_ENGINE_ASSETS overrides it.
+     *        Projects do not get a copy of these.
+     */
+    static void setEngineRoot(std::filesystem::path root);
+    static const std::filesystem::path& engineRoot();
 
     /**
      * @brief Resolves an asset path.
@@ -45,6 +53,14 @@ public:
      * @return The canonical absolute path.
      */
     static std::filesystem::path resolve(std::string_view relativeOrAbsolute);
+
+    /**
+     * @brief Short UTF-8 name for a file: relative to @ref assetsRoot() with forward
+     *        slashes ("scripts/player.lua"), or the absolute path if it lives outside.
+     *        Lua chunk names and the script editor both use it, so error messages
+     *        ("scripts/player.lua:12: ...") can be matched back to the open file.
+     */
+    static std::string displayName(const std::filesystem::path& path);
 
     /**
      * @brief Loads a 3-D model, using the cache if already loaded.

@@ -1,13 +1,14 @@
 /**
  * @file EditorTheme.hpp
- * @brief Dark editor colour palette and ImGui style overrides.
+ * @brief Dark editor colour palette, ImGui style overrides and editor fonts.
  *
  * All colours are defined as @c constexpr @c ImVec4 constants in the
- * @ref EditorTheme::Color namespace.  Call @ref EditorTheme::Apply() once after
- * @c ImGui::CreateContext() to apply rounding, spacing, and colour overrides.
+ * @ref EditorTheme::Color namespace. After @c ImGui::CreateContext() call
+ * @ref EditorTheme::LoadFonts() and then @ref EditorTheme::Apply().
  */
 #pragma once
 #include <imgui.h>
+#include <filesystem>
 
 /// @brief Centralised visual style for the fractal-engine editor.
 namespace EditorTheme
@@ -46,117 +47,41 @@ namespace EditorTheme
         constexpr ImVec4 Error        = { 0.95f, 0.34f, 0.34f, 1.00f };
         constexpr ImVec4 Info         = { 0.30f, 0.72f, 0.96f, 1.00f };
 
+        // Tipos de entidade / asset (hierarquia, browser)
+        constexpr ImVec4 TypeCamera   = { 0.36f, 0.62f, 0.98f, 1.00f };
+        constexpr ImVec4 TypeLight    = { 0.98f, 0.80f, 0.28f, 1.00f };
+        constexpr ImVec4 TypeMesh     = { 0.34f, 0.80f, 0.55f, 1.00f };
+        constexpr ImVec4 TypeScript   = { 0.75f, 0.52f, 0.95f, 1.00f };
+        constexpr ImVec4 TypeAudio    = { 0.95f, 0.60f, 0.30f, 1.00f };
+        constexpr ImVec4 TypeEmpty    = { 0.55f, 0.55f, 0.60f, 1.00f };
+
         // Transparente
         constexpr ImVec4 None         = { 0.00f, 0.00f, 0.00f, 0.00f };
     }
 
+    /// Base font size in pixels, before DPI scaling.
+    constexpr float kFontSize = 15.0f;
+
+    /// Fonts loaded by @ref LoadFonts. Any of them may be @c nullptr (then the
+    /// current font is used), so call sites can pass them straight to PushFont.
+    struct FontSet
+    {
+        ImFont* Regular  = nullptr;  ///< Inter + Font Awesome icons. The default font.
+        ImFont* Bold     = nullptr;  ///< Inter SemiBold + icons, for headers.
+        ImFont* Mono     = nullptr;  ///< JetBrains Mono, for the code editor and console.
+        bool    HasIcons = false;    ///< @c false when fa-solid-900.ttf was missing.
+    };
+
+    /**
+     * @brief Loads the editor fonts from @p fontDir (Inter, Font Awesome, JetBrains Mono).
+     *        Missing files fall back to ImGui's built-in font, so the editor still starts.
+     */
+    void LoadFonts(const std::filesystem::path& fontDir);
+
+    /// @return The fonts loaded by @ref LoadFonts.
+    const FontSet& Fonts();
+
     /// @brief Applies all colour overrides and style variables to the current ImGui context.
     ///        Call once after @c ImGui::CreateContext() and before the first frame.
-    inline void Apply()
-    {
-        ImGuiStyle& s = ImGui::GetStyle();
-
-        // Arredondamento — moderno
-        s.WindowRounding    = 6.0f;
-        s.ChildRounding     = 4.0f;
-        s.FrameRounding     = 4.0f;
-        s.PopupRounding     = 6.0f;
-        s.ScrollbarRounding = 6.0f;
-        s.GrabRounding      = 4.0f;
-        s.TabRounding       = 5.0f;
-
-        // Bordas
-        s.WindowBorderSize  = 1.0f;
-        s.ChildBorderSize   = 0.0f;
-        s.FrameBorderSize   = 0.0f;
-        s.PopupBorderSize   = 1.0f;
-        s.TabBorderSize     = 0.0f;
-
-        // Espaçamento
-        s.WindowPadding     = { 12.0f,  9.0f };
-        s.FramePadding      = {  7.0f,  4.0f };
-        s.ItemSpacing       = {  7.0f,  5.0f };
-        s.ItemInnerSpacing  = {  5.0f,  4.0f };
-        s.IndentSpacing     = 18.0f;
-        s.ScrollbarSize     = 10.0f;
-        s.GrabMinSize       = 12.0f;
-        s.SeparatorTextBorderSize = 1.0f;
-
-        // ── Cores ────────────────────────────────────────────────────────────
-        ImVec4* c = s.Colors;
-
-        c[ImGuiCol_Text]                 = Color::TextNormal;
-        c[ImGuiCol_TextDisabled]         = Color::TextDisabled;
-
-        c[ImGuiCol_WindowBg]             = Color::BgBase;
-        c[ImGuiCol_ChildBg]              = Color::BgDeep;
-        c[ImGuiCol_PopupBg]              = { 0.12f, 0.12f, 0.14f, 0.98f };
-
-        c[ImGuiCol_Border]               = Color::Border;
-        c[ImGuiCol_BorderShadow]         = Color::None;
-
-        c[ImGuiCol_FrameBg]              = Color::BgInput;
-        c[ImGuiCol_FrameBgHovered]       = Color::BgHover;
-        c[ImGuiCol_FrameBgActive]        = Color::BgActive;
-
-        c[ImGuiCol_TitleBg]              = Color::BgDeep;
-        c[ImGuiCol_TitleBgActive]        = { 0.09f, 0.09f, 0.11f, 1.0f };
-        c[ImGuiCol_TitleBgCollapsed]     = Color::BgDeep;
-
-        c[ImGuiCol_MenuBarBg]            = Color::BgDeep;
-
-        c[ImGuiCol_ScrollbarBg]          = Color::BgDeep;
-        c[ImGuiCol_ScrollbarGrab]        = Color::BgActive;
-        c[ImGuiCol_ScrollbarGrabHovered] = Color::BgHover;
-        c[ImGuiCol_ScrollbarGrabActive]  = Color::Accent;
-
-        c[ImGuiCol_CheckMark]            = Color::Accent;
-        c[ImGuiCol_SliderGrab]           = Color::Accent;
-        c[ImGuiCol_SliderGrabActive]     = Color::AccentActive;
-
-        c[ImGuiCol_Button]               = Color::BgPanel;
-        c[ImGuiCol_ButtonHovered]        = Color::BgHover;
-        c[ImGuiCol_ButtonActive]         = Color::AccentActive;
-
-        c[ImGuiCol_Header]               = Color::AccentDim;
-        c[ImGuiCol_HeaderHovered]        = Color::BgHover;
-        c[ImGuiCol_HeaderActive]         = Color::Accent;
-
-        c[ImGuiCol_Separator]            = Color::Border;
-        c[ImGuiCol_SeparatorHovered]     = Color::Accent;
-        c[ImGuiCol_SeparatorActive]      = Color::AccentHover;
-
-        c[ImGuiCol_ResizeGrip]           = Color::None;
-        c[ImGuiCol_ResizeGripHovered]    = Color::Accent;
-        c[ImGuiCol_ResizeGripActive]     = Color::AccentHover;
-
-        c[ImGuiCol_Tab]                  = { 0.08f, 0.08f, 0.09f, 1.0f };
-        c[ImGuiCol_TabHovered]           = Color::BgHover;
-        c[ImGuiCol_TabActive]            = { 0.14f, 0.14f, 0.16f, 1.0f };
-        c[ImGuiCol_TabUnfocused]         = Color::BgDeep;
-        c[ImGuiCol_TabUnfocusedActive]   = { 0.11f, 0.11f, 0.13f, 1.0f };
-
-#ifdef IMGUI_HAS_DOCK
-        c[ImGuiCol_DockingPreview]       = Color::AccentDim;
-        c[ImGuiCol_DockingEmptyBg]       = Color::BgDeep;
-#endif
-
-        c[ImGuiCol_PlotLines]            = Color::Accent;
-        c[ImGuiCol_PlotLinesHovered]     = Color::AccentHover;
-        c[ImGuiCol_PlotHistogram]        = Color::Accent;
-        c[ImGuiCol_PlotHistogramHovered] = Color::AccentHover;
-
-        c[ImGuiCol_TableHeaderBg]        = Color::BgPanel;
-        c[ImGuiCol_TableBorderStrong]    = Color::Border;
-        c[ImGuiCol_TableBorderLight]     = Color::BgHover;
-        c[ImGuiCol_TableRowBg]           = Color::None;
-        c[ImGuiCol_TableRowBgAlt]        = { 1.0f, 1.0f, 1.0f, 0.02f };
-
-        c[ImGuiCol_TextSelectedBg]       = Color::AccentDim;
-        c[ImGuiCol_DragDropTarget]       = Color::Accent;
-        c[ImGuiCol_NavHighlight]         = Color::Accent;
-        c[ImGuiCol_NavWindowingHighlight]= Color::Accent;
-        c[ImGuiCol_NavWindowingDimBg]    = { 0.0f, 0.0f, 0.0f, 0.40f };
-        c[ImGuiCol_ModalWindowDimBg]     = { 0.0f, 0.0f, 0.0f, 0.55f };
-    }
+    void Apply();
 }

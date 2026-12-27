@@ -8,6 +8,7 @@
  */
 
 #include "Editor.hpp"
+#include "EditorIcons.hpp"
 #include "AssetLoader.hpp"
 #include "Model.hpp"
 #include "PrimitiveMesh.hpp"
@@ -61,11 +62,7 @@ void Editor::AddPrimitiveEntity(const std::string& name, const std::string& prim
     e->MeshRenderer->modelPath   = primitive;
     e->MeshRenderer->isPrimitive = true;
 
-    std::shared_ptr<Model> model;
-    if      (primitive == "Cube")   model = PrimitiveMesh::cube();
-    else if (primitive == "Sphere") model = PrimitiveMesh::sphere();
-    else if (primitive == "Plane")  model = PrimitiveMesh::plane();
-
+    auto model = PrimitiveMesh::byName(primitive);
     if (model) {
         e->MeshRenderer->model = model;
         Log(LogLevel::Success, "Primitive created: " + name);
@@ -163,77 +160,60 @@ void Editor::DuplicateEntity(uint32_t id)
 void Editor::DrawHierarchy()
 {
     ImGui::PushStyleColor(ImGuiCol_WindowBg, EditorTheme::Color::BgBase);
-    if (ImGui::Begin("Hierarchy"))
+    if (ImGui::Begin(ICON_FA_LIST_UL "  Hierarchy###Hierarchy"))
     {
-        // Header: scene label + entity count + add button
-        ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::TextDim);
-        ImGui::Text("SCENE  (%zu)", m_Entities.size());
-        ImGui::PopStyleColor();
-        ImGui::SameLine(ImGui::GetContentRegionAvail().x - 24.0f);
+        // Busca + botão de adicionar na mesma linha
+        static char searchBuf[64] = {};
+        const float addW = ImGui::GetFrameHeight();
 
+        ImGui::PushStyleColor(ImGuiCol_FrameBg, EditorTheme::Color::BgInput);
+        ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - addW - ImGui::GetStyle().ItemSpacing.x);
+        ImGui::InputTextWithHint("##search", ICON_FA_MAGNIFYING_GLASS "  Buscar", searchBuf, sizeof(searchBuf));
+        ImGui::PopStyleColor();
+
+        ImGui::SameLine();
         PushAccentColor();
-        if (ImGui::Button("+##addEntity", { 24.0f, 22.0f }))
+        if (ImGui::Button(ICON_FA_PLUS "##addEntity", { addW, addW }))
             ImGui::OpenPopup("AddEntityPopup");
         PopAccentColor();
+        ImGui::SetItemTooltip("Adicionar entidade");
 
         if (ImGui::BeginPopup("AddEntityPopup"))
         {
             ImGui::SeparatorText("Entities");
-            if (ImGui::MenuItem("Empty Entity"))      AddEntity("Entity");
-            if (ImGui::MenuItem("Camera"))            AddCameraEntity();
+            if (ImGui::MenuItem(ICON_FA_CIRCLE_DOT "  Empty Entity")) AddEntity("Entity");
+            if (ImGui::MenuItem(ICON_FA_CAMERA "  Camera"))           AddCameraEntity();
             ImGui::SeparatorText("Primitives");
-            if (ImGui::MenuItem("Cube"))              AddPrimitiveEntity("Cube",   "Cube");
-            if (ImGui::MenuItem("Sphere"))            AddPrimitiveEntity("Sphere", "Sphere");
-            if (ImGui::MenuItem("Plane"))             AddPrimitiveEntity("Plane",  "Plane");
+            if (ImGui::MenuItem(ICON_FA_CUBE "  Cube"))               AddPrimitiveEntity("Cube",   "Cube");
+            if (ImGui::MenuItem(ICON_FA_CIRCLE "  Sphere"))           AddPrimitiveEntity("Sphere", "Sphere");
+            if (ImGui::MenuItem(ICON_FA_SQUARE "  Plane"))            AddPrimitiveEntity("Plane",  "Plane");
             ImGui::SeparatorText("Lights");
-            if (ImGui::MenuItem("Directional Light")) AddEntity("Directional Light");
-            if (ImGui::MenuItem("Point Light"))       AddEntity("Point Light");
+            if (ImGui::MenuItem(ICON_FA_SUN "  Directional Light"))   AddEntity("Directional Light");
+            // Ainda não existe componente de luz pontual: antes criava uma entidade vazia
+            ImGui::MenuItem(ICON_FA_LIGHTBULB "  Point Light (em breve)", nullptr, false, false);
             ImGui::EndPopup();
         }
 
+        ImGui::TextColored(EditorTheme::Color::TextDim, "SCENE  %zu", m_Entities.size());
         ImGui::Separator();
-
-        // Search bar with inline clear button
-        static char searchBuf[64] = {};
-        bool hasSearch = searchBuf[0] != '\0';
-
-        ImGui::PushStyleColor(ImGuiCol_FrameBg, EditorTheme::Color::BgInput);
-        float searchW = hasSearch
-            ? ImGui::GetContentRegionAvail().x - 28.0f
-            : -1.0f;
-        ImGui::SetNextItemWidth(searchW);
-        ImGui::InputText("##search", searchBuf, sizeof(searchBuf));
-        ImGui::PopStyleColor();
-
-        if (hasSearch) {
-            ImGui::SameLine(0, 4.0f);
-            ImGui::PushStyleColor(ImGuiCol_Button,        EditorTheme::Color::BgPanel);
-            ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
-            if (ImGui::Button("x##clearSearch", { 24.0f, 0.0f }))
-                searchBuf[0] = '\0';
-            ImGui::PopStyleColor(2);
-        }
-        ImGui::Spacing();
 
         if (m_Entities.empty()) {
             ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::TextDim);
-            ImGui::TextWrapped("Empty scene. Use + to add entities.");
+            ImGui::TextWrapped("Cena vazia. Use " ICON_FA_PLUS " para adicionar entidades.");
             ImGui::PopStyleColor();
         }
 
-        // Build lower-case search string for case-insensitive filtering
-        std::string searchLower(searchBuf);
-        std::transform(searchLower.begin(), searchLower.end(),
-                       searchLower.begin(), ::tolower);
+        // unsigned char: ::tolower com char negativo (bytes UTF-8 de "ç", "ã") é UB
+        auto lower = [](std::string s) {
+            std::transform(s.begin(), s.end(), s.begin(),
+                           [](unsigned char c) { return (char)std::tolower(c); });
+            return s;
+        };
+        const std::string searchLower = lower(searchBuf);
 
         for (auto& entity : m_Entities) {
-            if (!searchLower.empty()) {
-                std::string nameLower = entity->Tag.Name;
-                std::transform(nameLower.begin(), nameLower.end(),
-                               nameLower.begin(), ::tolower);
-                if (nameLower.find(searchLower) == std::string::npos)
-                    continue;
-            }
+            if (!searchLower.empty() && lower(entity->Tag.Name).find(searchLower) == std::string::npos)
+                continue;
             DrawEntityNode(*entity);
         }
 
@@ -254,47 +234,32 @@ void Editor::DrawEntityNode(SceneEntity& entity)
 {
     ImGui::PushID((int)entity.ID);
 
-    // Select badge color by the entity's most significant component
-    ImVec4 badgeColor = { 0.45f, 0.45f, 0.50f, 1.0f };
-    if      (entity.HasCamera())              badgeColor = { 0.28f, 0.56f, 0.95f, 1.0f };
-    else if (entity.HasDirectionalLight())    badgeColor = { 0.95f, 0.78f, 0.20f, 1.0f };
-    else if (entity.HasMeshRenderer())        badgeColor = { 0.20f, 0.75f, 0.45f, 1.0f };
-    else if (entity.HasScript())              badgeColor = { 0.75f, 0.45f, 0.90f, 1.0f };
-    else if (entity.HasAudioSource()
-          || entity.HasAudioListener())       badgeColor = { 0.90f, 0.55f, 0.20f, 1.0f };
-
-    float rowH = ImGui::GetFrameHeight();
-    float sp   = ImGui::GetStyle().ItemSpacing.x;
-
-    // 3px colored left border drawn via the window DrawList
-    ImVec2 screenCursor = ImGui::GetCursorScreenPos();
-    ImGui::GetWindowDrawList()->AddRectFilled(
-        screenCursor,
-        { screenCursor.x + 3.0f, screenCursor.y + rowH },
-        ImGui::ColorConvertFloat4ToU32(badgeColor)
-    );
-    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 5.0f);
-
-    // Dim inactive entities
-    if (!entity.Active)
-        ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::TextDim);
+    // Ícone e cor pelo componente mais significativo
+    const char* icon      = ICON_FA_CIRCLE_DOT;
+    ImVec4      iconColor = EditorTheme::Color::TypeEmpty;
+    if      (entity.HasCamera())           { icon = ICON_FA_CAMERA;      iconColor = EditorTheme::Color::TypeCamera; }
+    else if (entity.HasDirectionalLight()) { icon = ICON_FA_SUN;         iconColor = EditorTheme::Color::TypeLight;  }
+    else if (entity.HasMeshRenderer())     { icon = ICON_FA_CUBE;        iconColor = EditorTheme::Color::TypeMesh;   }
+    else if (entity.HasScript())           { icon = ICON_FA_CODE;        iconColor = EditorTheme::Color::TypeScript; }
+    else if (entity.HasAudioSource() || entity.HasAudioListener())
+                                           { icon = ICON_FA_VOLUME_HIGH; iconColor = EditorTheme::Color::TypeAudio;  }
+    if (!entity.Active) iconColor.w = 0.45f;
 
     ImGuiTreeNodeFlags flags =
         ImGuiTreeNodeFlags_OpenOnArrow    |
         ImGuiTreeNodeFlags_SpanAvailWidth |
-        ImGuiTreeNodeFlags_FramePadding;
+        ImGuiTreeNodeFlags_FramePadding   |
+        ImGuiTreeNodeFlags_AllowOverlap;   // deixa o botão de visibilidade receber o clique
 
     if (entity.Children.empty())
         flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
     if (entity.Selected)
         flags |= ImGuiTreeNodeFlags_Selected;
 
-    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { 4.0f, 3.0f });
-    bool open = ImGui::TreeNodeEx("##node", flags, "%s", entity.Tag.Name.c_str());
+    // Rótulo vazio: ícone e nome vêm logo depois, com cores próprias
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { 4.0f, 4.0f });
+    bool open = ImGui::TreeNodeEx("##node", flags, "%s", "");
     ImGui::PopStyleVar();
-
-    if (!entity.Active)
-        ImGui::PopStyleColor();
 
     if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
         DeselectAll();
@@ -303,31 +268,42 @@ void Editor::DrawEntityNode(SceneEntity& entity)
     }
 
     if (ImGui::BeginPopupContextItem("##ctx")) {
-        if (ImGui::MenuItem(entity.Active ? "Deactivate" : "Activate"))
+        if (ImGui::MenuItem(entity.Active ? ICON_FA_EYE_SLASH "  Deactivate" : ICON_FA_EYE "  Activate"))
             entity.Active = !entity.Active;
-        if (ImGui::MenuItem("Duplicate"))
+        if (ImGui::MenuItem(ICON_FA_CLONE "  Duplicate", "Ctrl+D"))
             m_DuplicatePending = entity.ID;
+        if (entity.HasScript() && !entity.Script->scriptPath.empty() &&
+            ImGui::MenuItem(ICON_FA_CODE "  Edit Script"))
+            OpenScript(entity.Script->scriptPath);
         ImGui::Separator();
         ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::Error);
-        if (ImGui::MenuItem("Delete"))
+        if (ImGui::MenuItem(ICON_FA_TRASH_CAN "  Delete", "Del"))
             m_DeletePending = entity.ID;
         ImGui::PopStyleColor();
         ImGui::EndPopup();
     }
 
-    // Visibility toggle (O = visible, - = hidden) right-aligned on the same row
+    ImGui::SameLine(0, 0);
+    ImGui::TextColored(iconColor, "%s", icon);
+    ImGui::SameLine(0, 7);
+    ImGui::TextColored(entity.Active ? EditorTheme::Color::TextNormal : EditorTheme::Color::TextDim,
+                       "%s", entity.Tag.Name.c_str());
+
+    // Visibilidade, alinhada à direita na mesma linha
     {
-        float visW = 20.0f;
-        float winW = ImGui::GetWindowWidth() - ImGui::GetStyle().WindowPadding.x;
-        ImGui::SameLine(winW - visW - sp);
+        const char* eye  = entity.Active ? ICON_FA_EYE : ICON_FA_EYE_SLASH;
+        float visW = ImGui::CalcTextSize(eye).x + ImGui::GetStyle().FramePadding.x * 2.0f;
+        ImGui::SameLine();
+        const float right = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+        ImGui::SetCursorPosX(std::max(ImGui::GetCursorPosX(), right - visW));
         ImGui::PushStyleColor(ImGuiCol_Button,        { 0.0f, 0.0f, 0.0f, 0.0f });
         ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
         ImGui::PushStyleColor(ImGuiCol_Text,
-            entity.Active ? EditorTheme::Color::TextDim
-                          : ImVec4{ 0.35f, 0.35f, 0.40f, 1.0f });
-        if (ImGui::SmallButton(entity.Active ? "O##vis" : "-##vis"))
+            entity.Active ? EditorTheme::Color::TextDim : EditorTheme::Color::TextDisabled);
+        if (ImGui::SmallButton((std::string(eye) + "##vis").c_str()))
             entity.Active = !entity.Active;
         ImGui::PopStyleColor(3);
+        ImGui::SetItemTooltip(entity.Active ? "Desativar" : "Ativar");
     }
 
     if (open && !entity.Children.empty()) {

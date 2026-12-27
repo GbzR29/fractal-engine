@@ -78,8 +78,7 @@ bool ViewportPanel::Begin(float deltaTime)
     }
 
     // ── Câmera ────────────────────────────────────────────────────────────────
-    if (m_Hovered || m_Focused)
-        m_Camera.OnUpdate(deltaTime);
+    m_Camera.OnUpdate(deltaTime, m_Hovered);
 
     // ── ImGuizmo setup ────────────────────────────────────────────────────────
 #ifdef FE_HAS_IMGUIZMO

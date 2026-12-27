@@ -31,7 +31,10 @@ void SkyRenderer::Draw(const glm::mat4& view, const glm::mat4& proj)
 {
     if (!m_Ready) return;
 
-    glm::mat4 invVP = glm::inverse(proj * view);
+    // Sem a translação, o ponto reconstruído no shader é direto a direção de visão;
+    // com ela, o céu se deformava conforme a câmera se afastava da origem.
+    glm::mat4 viewRotOnly = glm::mat4(glm::mat3(view));
+    glm::mat4 invVP = glm::inverse(proj * viewRotOnly);
 
     // Desabilita depth write — sky está no fundo, não deve bloquear geometria
     GLboolean prevDepthMask;

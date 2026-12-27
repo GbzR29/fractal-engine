@@ -107,6 +107,15 @@ else()
 endif()
 
 # ─────────────────────────────────────────────────────────────────────────────
+#  ImGuiColorTextEdit — editor de código do painel Script Editor (MIT)
+#  https://github.com/goossens/ImGuiColorTextEdit
+#  Linguagens habilitadas em TextEditorLanguages.h (C, GLSL, JSON, Lua).
+# ─────────────────────────────────────────────────────────────────────────────
+add_library(imgui_text_edit STATIC "${TP}/ImGuiColorTextEdit/TextEditor.cpp")
+target_include_directories(imgui_text_edit PUBLIC "${TP}/ImGuiColorTextEdit")
+target_link_libraries(imgui_text_edit PUBLIC imgui)
+
+# ─────────────────────────────────────────────────────────────────────────────
 #  Lua (Importado como binário estático)
 # ─────────────────────────────────────────────────────────────────────────────
 if (FE_ENABLE_LUA)
@@ -131,6 +140,8 @@ if (FE_USE_ASSIMP)
         set(ASSIMP_BUILD_TESTS          OFF CACHE BOOL "" FORCE)
         set(ASSIMP_BUILD_ASSIMP_TOOLS   OFF CACHE BOOL "" FORCE)
         set(ASSIMP_INSTALL              OFF CACHE BOOL "" FORCE)
+        # Newer GCC versions add warnings that assimp's sources trip over.
+        set(ASSIMP_WARNINGS_AS_ERRORS   OFF CACHE BOOL "" FORCE)
         set(BUILD_SHARED_LIBS           OFF CACHE BOOL "" FORCE)
         add_subdirectory("${TP}/assimp")
         # Assimp define CMAKE_DEBUG_POSTFIX "d" globalmente — impede que nossos targets ganhem o sufixo
@@ -181,9 +192,10 @@ target_include_directories(FractalEngineLib PUBLIC
 add_subdirectory(src)
 
 target_link_libraries(FractalEngineLib PUBLIC
-    glad glfw glm imgui nlohmann_json stb entt
-    opengl32 gdi32 user32 kernel32 winmm dwmapi
+    glad glfw glm imgui imgui_text_edit nlohmann_json stb entt
+    opengl32 gdi32 user32 kernel32 winmm dwmapi shell32 ole32 uuid
 )
+target_compile_definitions(FractalEngineLib PUBLIC FE_VERSION_STRING="${PROJECT_VERSION}")
 
 if (FE_HAS_IMGUIZMO)
     target_link_libraries(FractalEngineLib PUBLIC imguizmo)
@@ -213,7 +225,7 @@ target_include_directories(FractalEngineLib PUBLIC "${CMAKE_BINARY_DIR}/generate
 # ─────────────────────────────────────────────────────────────────────────────
 #  Executável Principal
 # ─────────────────────────────────────────────────────────────────────────────
-add_executable(FractalEngine src/main.cpp)
+add_executable(FractalEngine src/Main.cpp)
 target_link_libraries(FractalEngine PRIVATE FractalEngineLib)
 
 if (CMAKE_BUILD_TYPE STREQUAL "Release" AND WIN32)
@@ -223,6 +235,14 @@ endif()
 # MinGW + Assimp (static): evita conflito de símbolos typeinfo/RTTI entre libstdc++ e assimp
 if (MINGW)
     target_link_options(FractalEngine PRIVATE -Wl,--allow-multiple-definition)
+endif()
+
+# liblua55.a is only the import library: lua55.dll has to sit next to the exe.
+if (FE_ENABLE_LUA AND WIN32 AND EXISTS "${CMAKE_SOURCE_DIR}/bin/lua55.dll")
+    add_custom_command(TARGET FractalEngine POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_SOURCE_DIR}/bin/lua55.dll" "$<TARGET_FILE_DIR:FractalEngine>"
+    )
 endif()
 
 if (FE_BUILD_TOOLS)

@@ -10,6 +10,9 @@
 #include "SkyRenderer.hpp"
 #include "LuaScriptEngine.hpp"
 #include "AudioEngine.hpp"
+#include "Platform.hpp"
+#include "Project.hpp"
+#include "ProjectManager.hpp"
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
@@ -31,7 +34,7 @@ Application* Application::s_Instance = nullptr;
 Application::Application() { s_Instance = this; }
 Application::~Application() {}
 
-bool Application::Init()
+bool Application::Init(int argc, char** argv)
 {
     // ── Janela ────────────────────────────────────────────────────────────────
     WindowProps props;
@@ -50,6 +53,10 @@ bool Application::Init()
     m_InputManager = std::make_unique<InputManager>();
     m_InputManager->Init(m_Window->GetNativeWindow());
 
+    // Antes do ImGui: as fontes do editor moram nos arquivos do engine (assets/fonts)
+    if (const char* envRoot = std::getenv("FRACTAL_ENGINE_ASSETS"))
+        AssetLoader::setEngineRoot(envRoot);
+
     // ── ImGui ─────────────────────────────────────────────────────────────────
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -58,23 +65,28 @@ bool Application::Init()
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
+    // O layout das janelas é do usuário, não do projeto nem da pasta de onde o
+    // exe foi chamado (antes o imgui.ini caía no diretório atual).
+    static const std::string s_IniPath = Platform::ToUtf8(Platform::UserDataDir() / "imgui.ini");
+    io.IniFilename = s_IniPath.c_str();
+
+    EditorTheme::LoadFonts(AssetLoader::engineRoot() / "fonts");
     EditorTheme::Apply();
+
+    // Monitores com escala do Windows > 100%: aumenta fonte e espaçamentos juntos
+    {
+        float xscale = 1.0f, yscale = 1.0f;
+        glfwGetWindowContentScale(m_Window->GetNativeWindow(), &xscale, &yscale);
+        if (xscale > 1.01f) {
+            ImGuiStyle& style = ImGui::GetStyle();
+            style.ScaleAllSizes(xscale);
+            style.FontScaleDpi = xscale;
+        }
+    }
 
     ImGui_ImplGlfw_InitForOpenGL(m_Window->GetNativeWindow(), true);
     ImGui_ImplOpenGL3_Init("#version 460");
     std::cout << "[ImGui] " << IMGUI_VERSION << " inicializado.\n";
-
-    if (const char* envRoot = std::getenv("FRACTAL_ENGINE_ASSETS"))
-        AssetLoader::setAssetsRoot(envRoot);
-
-    // ── Cria estrutura de pastas padrão de assets ─────────────────────────────
-    {
-        const auto& root = AssetLoader::assetsRoot();
-        for (const char* sub : {"models", "textures", "scenes", "audio",
-                                 "shaders", "animations", "fonts"}) {
-            std::filesystem::create_directories(root / sub);
-        }
-    }
 
     // ── Viewports ─────────────────────────────────────────────────────────────
     m_SceneViewport = std::make_unique<EditorViewport>();
@@ -87,11 +99,8 @@ bool Application::Init()
     m_GameViewport = std::make_unique<GameViewport>();
     m_GameViewport->Init(1280, 720);
 
-    // ── Editor ────────────────────────────────────────────────────────────────
-    m_Editor = std::make_unique<Editor>();
-
-    // ── SceneRenderer + SkyRenderer (shaders PBR) ────────────────────────────
-    const std::string shaderDir = (AssetLoader::assetsRoot() / "shaders").string();
+    // ── SceneRenderer + SkyRenderer (shaders PBR, arquivos do engine) ────────
+    const std::string shaderDir = (AssetLoader::engineRoot() / "shaders").string();
 
     m_SceneRenderer = std::make_unique<SceneRenderer>();
     if (!m_SceneRenderer->Init(shaderDir))
@@ -104,24 +113,79 @@ bool Application::Init()
     m_ScriptEngine = std::make_unique<LuaScriptEngine>();
     if (!m_ScriptEngine->Init())
         std::cerr << "[Application] ScriptEngine: " << m_ScriptEngine->GetLastError() << "\n";
-    m_Editor->SetScriptEngine(m_ScriptEngine.get());
+    m_ScriptEngine->SetInputManager(m_InputManager.get());
 
     m_AudioEngine = std::make_unique<AudioEngine>();
     if (!m_AudioEngine->Init())
         std::cerr << "[Application] AudioEngine: " << m_AudioEngine->GetLastError() << "\n";
-    m_Editor->SetAudioEngine(m_AudioEngine.get());
+
+    // ── Projeto: o editor só existe depois que um projeto é escolhido ────────
+    m_ProjectManager = std::make_unique<ProjectManager>();
+
+    const std::vector<std::string> args = Platform::CommandLineArgs(argc, argv);
+    if (!args.empty()) {
+        ProjectInfo project;
+        std::string err;
+        if (Project::Load(Platform::FromUtf8(args[0]), project, &err)) OpenProject(project);
+        else                                                           m_ProjectManager->ShowError(err);
+    }
 
     m_Running = true;
     return true;
 }
 
+void Application::OpenProject(const ProjectInfo& project)
+{
+    CloseProject();
+
+    AssetLoader::setAssetsRoot(project.AssetsDir());
+    Project::SetCurrent(project);
+    m_ProjectManager->MarkOpened(project);
+
+    m_Editor = std::make_unique<Editor>();
+    m_Editor->SetScriptEngine(m_ScriptEngine.get());
+    m_Editor->SetAudioEngine(m_AudioEngine.get());
+    m_Editor->OpenStartupScene();
+    m_WasPlaying = false;
+
+    const std::string title = "FractalEngine - " + project.Name;
+    glfwSetWindowTitle(m_Window->GetNativeWindow(), title.c_str());
+}
+
+void Application::CloseProject()
+{
+    if (!m_Editor) return;
+
+    if (m_WasPlaying) {
+        m_ScriptEngine->OnStop(m_Editor->GetEntities());
+        m_WasPlaying = false;
+    }
+    // O callback de log aponta para o editor que vai ser destruído
+    m_ScriptEngine->SetLogCallback(nullptr);
+    m_Editor.reset();
+
+    Project::ClearCurrent();
+    m_ProjectManager->Reload();
+    glfwSetWindowTitle(m_Window->GetNativeWindow(), "FractalEngine");
+}
+
 void Application::Run()
 {
-    while (m_Running && !m_Window->ShouldClose())
+    while (m_Running)
     {
+        // Fechar a janela passa pelo editor: com scripts não salvos ele cancela
+        // o fechamento e abre o diálogo "salvar antes de sair?".
+        if (m_Window->ShouldClose()) {
+            if (!m_Editor || m_Editor->RequestClose()) break;
+            glfwSetWindowShouldClose(m_Window->GetNativeWindow(), GLFW_FALSE);
+        }
+
         float currentFrame = static_cast<float>(glfwGetTime());
         float deltaTime    = currentFrame - m_LastFrame;
         m_LastFrame        = currentFrame;
+        // O 1º frame mede o tempo desde glfwInit, e um hitch (arrastar a janela,
+        // breakpoint) não deve teletransportar a simulação.
+        deltaTime = std::min(deltaTime, 0.1f);
 
         m_InputManager->Poll();
 
@@ -159,18 +223,23 @@ void Application::Run()
 
 void Application::Update(float deltaTime)
 {
+    if (!m_Editor) return;
+
     // Scripting — roda scripts durante o Play
-    static bool s_WasPlaying = false;
-    bool isPlaying = m_Editor->IsPlaying();
+    const bool isPlaying = m_Editor->IsPlaying();
+    const bool isPaused  = m_Editor->IsPaused();
+    const bool step      = m_Editor->ConsumeStepRequest();
 
-    if (isPlaying && !s_WasPlaying)
+    const float simDt = isPaused ? (1.0f / 60.0f) : deltaTime;   // Step avança um frame fixo
+
+    if (isPlaying && !m_WasPlaying)
         m_ScriptEngine->OnStart(m_Editor->GetEntities());
-    else if (!isPlaying && s_WasPlaying)
+    else if (!isPlaying && m_WasPlaying)
         m_ScriptEngine->OnStop(m_Editor->GetEntities());
-    else if (isPlaying && !m_Editor->IsPaused())
-        m_ScriptEngine->OnUpdate(m_Editor->GetEntities(), deltaTime);
+    else if (isPlaying && (!isPaused || step))
+        m_ScriptEngine->OnUpdate(m_Editor->GetEntities(), simDt);
 
-    s_WasPlaying = isPlaying;
+    m_WasPlaying = isPlaying;
 
     m_AudioEngine->Update(m_Editor->GetEntities());
 }
@@ -178,10 +247,13 @@ void Application::Update(float deltaTime)
 void Application::RenderScene(float deltaTime)
 {
     (void)deltaTime;
+    if (!m_Editor) return;
 
     // ── Atualiza luz direcional a partir da cena ──────────────────────────────
+    // Sem luz na cena volta ao sol padrão; antes ficava a última luz apagada.
+    m_SceneRenderer->ResetSun();
     for (const auto& e : m_Editor->GetEntities()) {
-        if (e->HasDirectionalLight()) {
+        if (e->Active && e->HasDirectionalLight()) {
             const auto& dl  = *e->DirectionalLight;
             const auto& rot = e->Transform.Rotation;
 
@@ -229,6 +301,7 @@ void Application::RenderScene(float deltaTime)
 void Application::RenderGame(float deltaTime)
 {
     (void)deltaTime;
+    if (!m_Editor) return;
 
     m_GameViewport->BindFramebuffer();
     {
@@ -272,20 +345,34 @@ void Application::RenderGame(float deltaTime)
 
 void Application::RenderImGui(float deltaTime)
 {
+    if (!m_Editor) {
+        ProjectInfo chosen;
+        if (m_ProjectManager->Draw(chosen))
+            OpenProject(chosen);
+        return;
+    }
+
     m_Editor->Render(
         m_SceneViewport.get(),
         m_GameViewport.get(),
         deltaTime
     );
+
+    // File > Project Manager: o editor já confirmou o que havia para salvar.
+    // Destruir aqui é seguro: o frame do ImGui já tem tudo que o editor desenhou.
+    if (m_Editor->ConsumeCloseProjectRequest())
+        CloseProject();
 }
 
 void Application::Shutdown()
 {
+    if (m_ScriptEngine) m_ScriptEngine->SetLogCallback(nullptr);
     m_AudioEngine.reset();
     m_ScriptEngine.reset();
     m_SkyRenderer.reset();
     m_SceneRenderer.reset();
     m_Editor.reset();
+    m_ProjectManager.reset();
     m_GameViewport.reset();
     m_SceneViewport.reset();
 

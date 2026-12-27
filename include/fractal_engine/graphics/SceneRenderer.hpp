@@ -67,13 +67,19 @@ public:
      */
     void SetSunColor(const glm::vec3& color)     { m_SunColor = color; }
 
+    /// Restores the built-in sun, used when the scene has no Directional Light.
+    void ResetSun() { m_SunDir = kDefaultSunDir; m_SunColor = kDefaultSunColor; }
+
 private:
     void InitOutlineShader();
+
+    static constexpr glm::vec3 kDefaultSunDir   = glm::vec3(0.5f, 1.0f, 0.8f);
+    static constexpr glm::vec3 kDefaultSunColor = glm::vec3(3.0f, 3.0f, 2.8f);
 
     Shader    m_Shader;
     Shader    m_OutlineShader;
     bool      m_Ready        = false;
     bool      m_OutlineReady = false;
-    glm::vec3 m_SunDir       = glm::vec3(0.5f, 1.0f, 0.8f);
-    glm::vec3 m_SunColor     = glm::vec3(3.0f, 3.0f, 2.8f);
+    glm::vec3 m_SunDir       = kDefaultSunDir;
+    glm::vec3 m_SunColor     = kDefaultSunColor;
 };

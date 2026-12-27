@@ -10,6 +10,7 @@
  */
 
 #include "Editor.hpp"
+#include "EditorIcons.hpp"
 #include "Model.hpp"
 #include "AssetLoader.hpp"
 #include "LuaScriptEngine.hpp"
@@ -17,6 +18,7 @@
 #include <imgui.h>
 #include <imgui_internal.h>
 #include <algorithm>
+#include <cctype>
 #include <cstring>
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -27,13 +29,32 @@
  *  @return true when the button was clicked (caller should remove the component). */
 static bool ComponentRemoveButton(const char* id)
 {
-    ImGui::SameLine(ImGui::GetWindowWidth() - ImGui::GetStyle().WindowPadding.x - 22.0f);
+    const std::string label = std::string(ICON_FA_XMARK) + id;
+    const float w = ImGui::CalcTextSize(ICON_FA_XMARK).x + ImGui::GetStyle().FramePadding.x * 2.0f;
+    ImGui::SameLine(ImGui::GetWindowWidth() - ImGui::GetStyle().WindowPadding.x - w - 4.0f);
     ImGui::PushStyleColor(ImGuiCol_Button,        { 0.0f, 0.0f, 0.0f, 0.0f });
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::Error);
     ImGui::PushStyleColor(ImGuiCol_Text,          EditorTheme::Color::TextDim);
-    bool clicked = ImGui::SmallButton(id);
+    bool clicked = ImGui::SmallButton(label.c_str());
     ImGui::PopStyleColor(3);
+    ImGui::SetItemTooltip("Remover componente");
     return clicked;
+}
+
+/** @brief Collapsing header for a component: icon + bold title. */
+static bool ComponentHeader(const char* icon, const char* title, bool removable)
+{
+    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
+    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
+    ImGui::PushStyleColor(ImGuiCol_HeaderActive,  EditorTheme::Color::BgActive);
+    ImGui::PushFont(EditorTheme::Fonts().Bold, 0.0f);
+    const std::string label = std::string(icon) + "  " + title;
+    ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_DefaultOpen;
+    if (removable) flags |= ImGuiTreeNodeFlags_AllowOverlap;
+    bool open = ImGui::CollapsingHeader(label.c_str(), flags);
+    ImGui::PopFont();
+    ImGui::PopStyleColor(3);
+    return open;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -95,11 +116,7 @@ void Editor::DrawVec3Control(const char* label, glm::vec3& values, float resetVa
 
 void Editor::DrawTransformComponent(SceneEntity& e)
 {
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Transform",
-                    ImGuiTreeNodeFlags_DefaultOpen);
-    ImGui::PopStyleColor(2);
+    bool open = ComponentHeader(ICON_FA_UP_DOWN_LEFT_RIGHT, "Transform", false);
 
     if (!open) return;
     ImGui::Spacing();
@@ -118,12 +135,8 @@ void Editor::DrawTransformComponent(SceneEntity& e)
 void Editor::DrawCameraComponent(SceneEntity& e)
 {
     ImGui::Separator();
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Camera",
-                    ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowOverlap);
-    ImGui::PopStyleColor(2);
-    if (ComponentRemoveButton("X##rmvCam")) { e.Camera.reset(); return; }
+    bool open = ComponentHeader(ICON_FA_CAMERA, "Camera", true);
+    if (ComponentRemoveButton("##rmvCam")) { e.Camera.reset(); return; }
     if (!open || !e.Camera) return;
 
     auto& cam = *e.Camera;
@@ -175,12 +188,8 @@ void Editor::DrawCameraComponent(SceneEntity& e)
 void Editor::DrawMeshRendererComponent(SceneEntity& e)
 {
     ImGui::Separator();
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Mesh Renderer",
-                    ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowOverlap);
-    ImGui::PopStyleColor(2);
-    if (ComponentRemoveButton("X##rmvMesh")) { e.MeshRenderer.reset(); return; }
+    bool open = ComponentHeader(ICON_FA_CUBE, "Mesh Renderer", true);
+    if (ComponentRemoveButton("##rmvMesh")) { e.MeshRenderer.reset(); return; }
     if (!open || !e.MeshRenderer) return;
 
     auto& mr = *e.MeshRenderer;
@@ -294,12 +303,8 @@ void Editor::DrawMeshRendererComponent(SceneEntity& e)
 void Editor::DrawDirectionalLightComponent(SceneEntity& e)
 {
     ImGui::Separator();
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Directional Light",
-                    ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowOverlap);
-    ImGui::PopStyleColor(2);
-    if (ComponentRemoveButton("X##rmvDLight")) { e.DirectionalLight.reset(); return; }
+    bool open = ComponentHeader(ICON_FA_SUN, "Directional Light", true);
+    if (ComponentRemoveButton("##rmvDLight")) { e.DirectionalLight.reset(); return; }
     if (!open || !e.DirectionalLight) return;
 
     auto& dl = *e.DirectionalLight;
@@ -332,12 +337,8 @@ void Editor::DrawDirectionalLightComponent(SceneEntity& e)
 void Editor::DrawScriptComponent(SceneEntity& e)
 {
     ImGui::Separator();
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Script (Lua)",
-                    ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowOverlap);
-    ImGui::PopStyleColor(2);
-    if (ComponentRemoveButton("X##rmvScript")) { e.Script.reset(); return; }
+    bool open = ComponentHeader(ICON_FA_CODE, "Script (Lua)", true);
+    if (ComponentRemoveButton("##rmvScript")) { e.Script.reset(); return; }
     if (!open || !e.Script) return;
 
     auto& sc = *e.Script;
@@ -351,46 +352,80 @@ void Editor::DrawScriptComponent(SceneEntity& e)
     return;
 #endif
 
+    ImGui::PushID((int)e.ID + 5000);
+
     if (sc.loaded) {
-        ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::Success);
-        ImGui::TextUnformatted("  Script loaded");
-        ImGui::PopStyleColor();
+        ImGui::TextColored(EditorTheme::Color::Success, ICON_FA_CIRCLE_CHECK "  Script loaded");
     } else if (!sc.lastError.empty()) {
         ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::Error);
-        ImGui::TextWrapped("  Error: %s", sc.lastError.c_str());
+        ImGui::TextWrapped(ICON_FA_CIRCLE_XMARK "  %s", sc.lastError.c_str());
         ImGui::PopStyleColor();
+
+        // "scripts/x.lua:12: ..." → botão que abre o script na linha do erro
+        int errLine = 0;
+        if (size_t p = sc.lastError.find(".lua:"); p != std::string::npos)
+            for (p += 5; p < sc.lastError.size() && std::isdigit((unsigned char)sc.lastError[p]); ++p)
+                errLine = errLine * 10 + (sc.lastError[p] - '0');
+        if (errLine > 0 && ImGui::SmallButton(ICON_FA_ARROW_UP_RIGHT_FROM_SQUARE "  Ir para o erro"))
+            OpenScript(sc.scriptPath, errLine);
     } else {
-        ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::TextDim);
-        ImGui::TextUnformatted("  No script loaded");
-        ImGui::PopStyleColor();
+        ImGui::TextColored(EditorTheme::Color::TextDim, "  No script loaded");
     }
 
     ImGui::Spacing();
-    ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::TextDim);
-    ImGui::TextUnformatted("Script:");
-    ImGui::PopStyleColor();
+    ImGui::TextColored(EditorTheme::Color::TextDim, "Script:");
 
-    ImGui::PushID((int)e.ID + 5000);
     char pathBuf[512] = {};
     std::strncpy(pathBuf, sc.scriptPath.c_str(), sizeof(pathBuf) - 1);
 
-    ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - 64.0f);
+    ImGui::SetNextItemWidth(-1.0f);
     ImGui::PushStyleColor(ImGuiCol_FrameBg, EditorTheme::Color::BgInput);
-    if (ImGui::InputText("##scriptPath", pathBuf, sizeof(pathBuf)))
+    if (ImGui::InputTextWithHint("##scriptPath", "scripts/meu_script.lua  (arraste um .lua aqui)", pathBuf, sizeof(pathBuf)))
         sc.scriptPath = pathBuf;
     ImGui::PopStyleColor();
-    ImGui::SameLine();
 
+    // Arrastar um .lua do Asset Browser para o campo
+    if (ImGui::BeginDragDropTarget()) {
+        if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload("ASSET_PATH")) {
+            sc.scriptPath = static_cast<const char*>(p->Data);
+            sc.loaded = false;
+            sc.lastError.clear();
+        }
+        ImGui::EndDragDropTarget();
+    }
+
+    // Botões: Editar (embutido ou externo, conforme a preferência) / Externo / Novo / Recompilar
+    const bool hasPath = !sc.scriptPath.empty();
+    const float bw = (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.x * 2.0f) / 3.0f;
+
+    ImGui::BeginDisabled(!hasPath);
     PushAccentColor();
-    if (ImGui::Button("Load", { 58.0f, 0 }) && m_ScriptEngine) {
-        sc.scriptPath = pathBuf;
+    if (ImGui::Button(ICON_FA_PEN_TO_SQUARE "  Editar", { bw, 0 }))
+        OpenScript(sc.scriptPath);
+    PopAccentColor();
+    ImGui::SetItemTooltip(m_Settings.PreferExternalEditor ? "Abre no editor externo" : "Abre no Script Editor");
+    ImGui::SameLine();
+    if (ImGui::Button(ICON_FA_ARROW_UP_RIGHT_FROM_SQUARE "  Externo", { bw, 0 }))
+        OpenScriptExternally(sc.scriptPath);
+    ImGui::SetItemTooltip("Abre em %s (Edit > Preferences)", ExternalEditorLabel(m_Settings.ExternalEditor));
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(ICON_FA_PLUS "  Novo", { bw, 0 }))
+        CreateScriptFor(e);
+    ImGui::SetItemTooltip("Cria scripts/<nome>.lua com um modelo e abre para editar");
+
+    ImGui::BeginDisabled(!hasPath || !m_ScriptEngine);
+    if (ImGui::Button(ICON_FA_ARROWS_ROTATE "  Compilar agora", { -1.0f, 0 }) && m_ScriptEngine) {
         m_ScriptEngine->ReloadScript(e);
         if (sc.loaded)
             Log(LogLevel::Success, "Script loaded: " + sc.scriptPath);
-        else
+        else {
             Log(LogLevel::Error, "Script error: " + sc.lastError);
+            m_ScriptEditor.ReportLuaError(sc.lastError);
+        }
     }
-    PopAccentColor();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("Verifica erros de sintaxe. No Play o script é recarregado do disco sozinho.");
 
     if (ImGui::TreeNode("API reference")) {
         ImGui::PushStyleColor(ImGuiCol_Text, EditorTheme::Color::TextDim);
@@ -398,7 +433,13 @@ void Editor::DrawScriptComponent(SceneEntity& e)
         ImGui::TextUnformatted("self.rotation.x/y/z");
         ImGui::TextUnformatted("self.scale.x/y/z");
         ImGui::TextUnformatted("self.name  |  self.active");
-        ImGui::TextUnformatted("print(msg)");
+        ImGui::TextUnformatted("self.qualquer = x  (persiste entre frames)");
+        ImGui::TextUnformatted("print(msg)  -> Console");
+        ImGui::Separator();
+        ImGui::TextUnformatted("input.down(\"W\") / pressed / released");
+        ImGui::TextUnformatted("input.mouse_down(0|1|2)");
+        ImGui::TextUnformatted("dx, dy = input.mouse_delta()");
+        ImGui::TextUnformatted("input.scroll()");
         ImGui::Separator();
         ImGui::TextUnformatted("function OnStart() end");
         ImGui::TextUnformatted("function OnUpdate(dt) end");
@@ -418,12 +459,8 @@ void Editor::DrawScriptComponent(SceneEntity& e)
 void Editor::DrawAudioListenerComponent(SceneEntity& e)
 {
     ImGui::Separator();
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Audio Listener",
-                    ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowOverlap);
-    ImGui::PopStyleColor(2);
-    if (ComponentRemoveButton("X##rmvAList")) { e.AudioListener.reset(); return; }
+    bool open = ComponentHeader(ICON_FA_HEADPHONES, "Audio Listener", true);
+    if (ComponentRemoveButton("##rmvAList")) { e.AudioListener.reset(); return; }
     if (!open || !e.AudioListener) return;
 
     auto& al = *e.AudioListener;
@@ -449,12 +486,8 @@ void Editor::DrawAudioListenerComponent(SceneEntity& e)
 void Editor::DrawAudioSourceComponent(SceneEntity& e)
 {
     ImGui::Separator();
-    ImGui::PushStyleColor(ImGuiCol_Header,        EditorTheme::Color::BgPanel);
-    ImGui::PushStyleColor(ImGuiCol_HeaderHovered, EditorTheme::Color::BgHover);
-    bool open = ImGui::CollapsingHeader("  Audio Source",
-                    ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_AllowOverlap);
-    ImGui::PopStyleColor(2);
-    if (ComponentRemoveButton("X##rmvASrc")) { e.AudioSource.reset(); return; }
+    bool open = ComponentHeader(ICON_FA_VOLUME_HIGH, "Audio Source", true);
+    if (ComponentRemoveButton("##rmvASrc")) { e.AudioSource.reset(); return; }
     if (!open || !e.AudioSource) return;
 
     auto& as = *e.AudioSource;
@@ -537,7 +570,7 @@ void Editor::DrawAudioSourceComponent(SceneEntity& e)
 void Editor::DrawInspector()
 {
     ImGui::PushStyleColor(ImGuiCol_WindowBg, EditorTheme::Color::BgBase);
-    if (ImGui::Begin("Inspector"))
+    if (ImGui::Begin(ICON_FA_SLIDERS "  Inspector###Inspector"))
     {
         if (!m_Selected) {
             ImGui::Spacing();
@@ -595,7 +628,7 @@ void Editor::DrawInspector()
         ImGui::Separator();
         ImGui::Spacing();
         PushAccentColor();
-        if (ImGui::Button("+ Add Component",
+        if (ImGui::Button(ICON_FA_PLUS "  Add Component",
                 { ImGui::GetContentRegionAvail().x, 28.0f }))
             ImGui::OpenPopup("AddComp");
         PopAccentColor();
@@ -604,40 +637,44 @@ void Editor::DrawInspector()
         {
             ImGui::SeparatorText("Logic");
             if (!m_Selected->HasCamera())
-                if (ImGui::MenuItem("Camera")) {
+                if (ImGui::MenuItem(ICON_FA_CAMERA "  Camera")) {
+                    // Decide antes de anexar: depois, GetPrimaryCamera() acharia a própria
+                    // câmera nova e a cena ficava com duas primárias.
+                    const bool hasPrimary = GetPrimaryCamera() != nullptr;
                     m_Selected->Camera = std::make_unique<CameraComponent>();
-                    if (!GetPrimaryCamera()) m_Selected->Camera->IsPrimary = true;
+                    m_Selected->Camera->IsPrimary = !hasPrimary;
                     Log(LogLevel::Info, "Camera component added.");
                 }
             if (!m_Selected->HasMeshRenderer())
-                if (ImGui::MenuItem("Mesh Renderer")) {
+                if (ImGui::MenuItem(ICON_FA_CUBE "  Mesh Renderer")) {
                     m_Selected->MeshRenderer = std::make_unique<MeshRendererComponent>();
                     Log(LogLevel::Info, "Mesh Renderer component added.");
                 }
             if (!m_Selected->HasDirectionalLight())
-                if (ImGui::MenuItem("Directional Light")) {
+                if (ImGui::MenuItem(ICON_FA_SUN "  Directional Light")) {
                     m_Selected->DirectionalLight = std::make_unique<DirectionalLightComponent>();
                     Log(LogLevel::Info, "Directional Light component added.");
                 }
             if (!m_Selected->HasScript())
-                if (ImGui::MenuItem("Script (Lua)")) {
+                if (ImGui::MenuItem(ICON_FA_CODE "  Script (Lua)")) {
                     m_Selected->Script = std::make_unique<ScriptComponent>();
                     Log(LogLevel::Info, "Script component added.");
                 }
             ImGui::SeparatorText("Audio");
             if (!m_Selected->HasAudioListener())
-                if (ImGui::MenuItem("Audio Listener")) {
+                if (ImGui::MenuItem(ICON_FA_HEADPHONES "  Audio Listener")) {
                     m_Selected->AudioListener = std::make_unique<AudioListenerComponent>();
                     Log(LogLevel::Info, "Audio Listener added.");
                 }
             if (!m_Selected->HasAudioSource())
-                if (ImGui::MenuItem("Audio Source")) {
+                if (ImGui::MenuItem(ICON_FA_VOLUME_HIGH "  Audio Source")) {
                     m_Selected->AudioSource = std::make_unique<AudioSourceComponent>();
                     Log(LogLevel::Info, "Audio Source added.");
                 }
             ImGui::SeparatorText("Physics");
-            ImGui::MenuItem("Rigidbody");
-            ImGui::MenuItem("Collider");
+            // Ainda sem sistema de física: antes os itens podiam ser clicados e não faziam nada
+            ImGui::MenuItem("Rigidbody (em breve)", nullptr, false, false);
+            ImGui::MenuItem("Collider (em breve)",  nullptr, false, false);
             ImGui::EndPopup();
         }
     }

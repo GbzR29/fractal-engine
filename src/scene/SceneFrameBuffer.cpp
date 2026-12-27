@@ -37,10 +37,9 @@ void SceneFramebuffer::Rebuild()
                               GL_RENDERBUFFER, m_DepthAttachment);
 
     // ── Verifica integridade ──────────────────────────────────────────────────
+    // Sem log de sucesso: arrastar um divisor do dock recria o FBO a cada frame.
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-        std::cerr << "[Framebuffer] Incompleto!\n";
-    else
-        std::cout << "[Framebuffer] " << m_Spec.Width << "x" << m_Spec.Height << " OK\n";
+        std::cerr << "[Framebuffer] Incompleto (" << m_Spec.Width << "x" << m_Spec.Height << ")\n";
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }

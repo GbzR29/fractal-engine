@@ -82,9 +82,18 @@ public:
      */
     void RegisterTexturePreview(const std::string& relativePath, uint32_t texID);
 
-    /// Callback fired when the user double-clicks or drops an asset into the viewport.
-    /// The argument is the asset-relative path.
-    std::function<void(const std::string& relativePath)> m_DropCallback;
+    /// Re-reads the current folder from disk (keeps the folder and the filters).
+    void Refresh();
+
+    /// Double-click on an asset. The Editor decides what "open" means per type
+    /// (instantiate a model, load a scene, edit a script).
+    std::function<void(const AssetEntry& entry)> OnOpen;
+
+    /// "Open in external editor" from the context menu of text assets.
+    std::function<void(const AssetEntry& entry)> OnOpenExternal;
+
+    /// @return @c true for assets the code editor can open (scripts, shaders, JSON).
+    static bool IsTextAsset(const AssetEntry& entry);
 
 private:
     // ── Paths ──────────────────────────────────────────────────────────────────
@@ -103,6 +112,7 @@ private:
     std::vector<AssetEntry>                   m_AllEntries;
     std::vector<int>                          m_Filtered;
     std::vector<fs::path>                     m_SubDirs;    ///< Subpastas do dir atual
+    std::vector<fs::path>                     m_RootDirs;   ///< Subpastas do root (cache: o disco não é lido por frame)
     std::unordered_map<std::string, uint32_t> m_PreviewCache;
 
     // ── Import popup ──────────────────────────────────────────────────────────
@@ -138,7 +148,6 @@ private:
     // ── Sistema de arquivos ───────────────────────────────────────────────────
     bool        ImportFile(const fs::path& src);
     bool        DeleteEntry(int idx);
-    void        ShowInExplorer(const fs::path& path) const;
     void        CopyPathToClipboard(const std::string& relPath) const;
 
     static std::string ToLower(const std::string& s);

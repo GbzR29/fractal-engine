@@ -21,8 +21,13 @@ public:
     /**
      * @brief Processes input and updates the camera matrices.
      * @param deltaTime  Seconds since the last frame.
+     * @param hovered    Mouse is over the viewport image. A drag must start there,
+     *                   but keeps going if the cursor leaves the viewport.
      */
-    void OnUpdate(float deltaTime);
+    void OnUpdate(float deltaTime, bool hovered);
+
+    /// @return @c true while a camera drag (orbit, pan or fly) is in progress.
+    bool IsDragging() const { return m_Dragging; }
 
     /**
      * @brief Updates the aspect ratio when the viewport is resized.
@@ -47,6 +52,14 @@ public:
      */
     void SetFromViewMatrix(const glm::mat4& view);
 
+    /// Re-centres the orbit on @p point, keeping yaw/pitch (used by the F shortcut).
+    void Focus(const glm::vec3& point, float distance)
+    {
+        m_FocalPoint = point;
+        m_Distance   = distance;
+        RecalculateView();
+    }
+
 private:
     void RecalculateView();
     void RecalculateProjection();
@@ -68,7 +81,7 @@ private:
     float m_FlySpeed    = 8.0f;   // unidades/segundo no modo RMB+WASD
 
     glm::vec2 m_LastMousePos = { 0.0f, 0.0f };
-    bool      m_FirstMouse   = true;
+    bool      m_Dragging     = false;
 
     glm::mat4 m_View       = glm::mat4(1.0f);
     glm::mat4 m_Projection = glm::mat4(1.0f);

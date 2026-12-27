@@ -25,21 +25,32 @@ glm::vec3 EditorCamera::GetUp() const
     return glm::normalize(glm::cross(GetRight(), GetForward()));
 }
 
-void EditorCamera::OnUpdate(float deltaTime)
+void EditorCamera::OnUpdate(float deltaTime, bool hovered)
 {
-    if (!ImGui::IsWindowHovered()) return;
-
     ImGuiIO& io = ImGui::GetIO();
-    glm::vec2 mousePos  = { io.MousePos.x, io.MousePos.y };
+    const glm::vec2 mousePos = { io.MousePos.x, io.MousePos.y };
 
-    if (m_FirstMouse)
-    {
-        m_LastMousePos = mousePos;
-        m_FirstMouse   = false;
-    }
+    const bool anyDragButton =
+        ImGui::IsMouseDown(ImGuiMouseButton_Right) ||
+        ImGui::IsMouseDown(ImGuiMouseButton_Middle) ||
+        (ImGui::IsMouseDown(ImGuiMouseButton_Left) && io.KeyAlt);
 
+    // O arrasto começa só com o mouse sobre a viewport (antes: clicar no Inspector
+    // e passar por cima girava a câmera) e continua mesmo se o cursor sair dela.
+    if (!m_Dragging && anyDragButton && hovered &&
+        (ImGui::IsMouseClicked(ImGuiMouseButton_Right) || ImGui::IsMouseClicked(ImGuiMouseButton_Middle) ||
+         ImGui::IsMouseClicked(ImGuiMouseButton_Left)))
+        m_Dragging = true;
+    if (!anyDragButton)
+        m_Dragging = false;
+
+    // A posição de referência acompanha o mouse sempre; antes ela só atualizava
+    // com o mouse dentro da janela e a câmera dava um salto ao voltar.
     glm::vec2 delta = (mousePos - m_LastMousePos) * 0.003f;
     m_LastMousePos  = mousePos;
+    if (!m_Dragging) delta = glm::vec2(0.0f);
+
+    if (!m_Dragging && !hovered) return;
 
     // ── Botão do meio — pan ───────────────────────────────────────────────────
     if (ImGui::IsMouseDown(ImGuiMouseButton_Middle))
@@ -58,7 +69,7 @@ void EditorCamera::OnUpdate(float deltaTime)
     }
 
     // ── RMB — freelook + WASD ─────────────────────────────────────────────────
-    if (ImGui::IsMouseDown(ImGuiMouseButton_Right))
+    if (m_Dragging && ImGui::IsMouseDown(ImGuiMouseButton_Right))
     {
         // Rotação do olhar
         m_Yaw   += delta.x * 80.0f;
@@ -83,18 +94,13 @@ void EditorCamera::OnUpdate(float deltaTime)
     }
 
     // ── Scroll — zoom ─────────────────────────────────────────────────────────
-    if (io.MouseWheel != 0)
+    if (hovered && io.MouseWheel != 0)
     {
         m_Distance -= io.MouseWheel * m_Distance * 0.1f;
         m_Distance  = std::clamp(m_Distance, 0.5f, 500.0f);
     }
 
-    // ── F — foca na origem ────────────────────────────────────────────────────
-    if (ImGui::IsKeyPressed(ImGuiKey_F))
-    {
-        m_FocalPoint = { 0.0f, 0.0f, 0.0f };
-        m_Distance   = 8.0f;
-    }
+    // F (focar seleção) é tratado no Editor, que sabe o que está selecionado.
 
     RecalculateView();
     (void)deltaTime;

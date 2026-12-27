@@ -59,6 +59,7 @@ public:
     GizmoMode         GetGizmoMode()   const { return m_GizmoMode; } ///< @return Active gizmo operation.
     bool              IsHovered()      const { return m_Hovered;   } ///< @return @c true if the mouse is over the viewport.
     bool              IsFocused()      const { return m_Focused;   } ///< @return @c true if the viewport has keyboard focus.
+    bool              IsVisible()      const { return m_Visible;   } ///< @return @c false while its tab is hidden behind another.
     ImVec2            GetSize()        const { return m_Size;      } ///< @return Current viewport size in pixels.
 
     /// @return @c true if a drag-and-drop asset path is waiting to be consumed.
@@ -80,6 +81,7 @@ private:
     ImVec2      m_WinPos          = { 0, 0 };
     bool        m_Hovered         = false;
     bool        m_Focused         = false;
+    bool        m_Visible         = false;
     bool        m_GridInit        = false;
     int         m_PendingW        = 0;
     int         m_PendingH        = 0;

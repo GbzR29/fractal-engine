@@ -29,4 +29,7 @@ public:
      * @return A flat quad in the XZ plane at Y=0.
      */
     static std::shared_ptr<Model> plane(float size = 1.0f);
+
+    /// @return The primitive named "Cube", "Sphere" or "Plane", or @c nullptr for any other name.
+    static std::shared_ptr<Model> byName(const std::string& name);
 };

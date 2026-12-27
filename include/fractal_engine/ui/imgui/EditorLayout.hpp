@@ -32,4 +32,6 @@ struct LogEntry
 {
     LogLevel    Level;   ///< Message severity.
     std::string Message; ///< Message text.
+    std::string File;    ///< Script the message points at ("scripts/x.lua"), or empty.
+    int         Line = 0; ///< 1-based line in @ref File; clicking the entry opens it there.
 };

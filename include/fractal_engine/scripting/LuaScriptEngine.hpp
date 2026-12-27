@@ -15,6 +15,14 @@
  * | `self.active`        | read/write  | Whether the entity is active.                |
  * | `print(msg)`         | function    | Appends a message to the editor console.     |
  * | `dt`                 | parameter   | Delta time argument passed to `OnUpdate(dt)` |
+ * | `input.down(k)`      | function    | Key held. k = "W", "Space", "Left", "Shift"… |
+ * | `input.pressed(k)`   | function    | Key went down this frame.                    |
+ * | `input.released(k)`  | function    | Key went up this frame.                      |
+ * | `input.mouse_down(b)`| function    | Mouse button held (0 left, 1 right, 2 mid).  |
+ * | `input.mouse_delta()`| function    | Returns dx, dy in pixels since last frame.   |
+ * | `input.scroll()`     | function    | Vertical scroll this frame.                  |
+ *
+ * Fields a script adds to `self` (e.g. `self.speed = 4`) persist across frames.
  *
  * ## Expected functions (all optional)
  * @code
@@ -24,11 +32,14 @@
  * @endcode
  */
 #pragma once
+#include <functional>
+#include <memory>
+#include <optional>
 #include <string>
 #include <vector>
-#include <memory>
 
 struct SceneEntity;
+class InputManager;
 
 /// @brief Lua-based scripting engine integrated with the editor's Play mode lifecycle.
 class LuaScriptEngine
@@ -78,13 +89,40 @@ public:
     /// @return @c true while Play mode is active (between @ref OnStart and @ref OnStop).
     bool IsRunning() const { return m_Running; }
 
+    /// Receives every line produced by Lua @c print() and every script error.
+    using LogCallback = std::function<void(bool isError, const std::string& message)>;
+    void SetLogCallback(LogCallback cb) { m_Log = std::move(cb); }
+
+    /// Source of the @c input table exposed to scripts. May be @c nullptr (input then reads as idle).
+    void          SetInputManager(InputManager* input) { m_Input = input; }
+    InputManager* GetInputManager() const              { return m_Input; }
+
+    /// While @c true, @c input.down/pressed/released report every key as up. The editor
+    /// sets it when the user is typing (console, inspector fields, code editor), so
+    /// typing "w" in the console doesn't walk the player during Play.
+    void SetKeyboardBlocked(bool blocked) { m_KeyboardBlocked = blocked; }
+    bool IsKeyboardBlocked() const        { return m_KeyboardBlocked; }
+
+    /**
+     * @brief Runs a chunk of Lua in the global environment (editor console).
+     *        Expressions are echoed back like the standalone interpreter does.
+     * @return @c false if the code failed to compile or raised an error.
+     */
+    bool Execute(const std::string& code);
+
+    /// Forwards a message to the log callback, or to stdout when none is set.
+    void Print(const std::string& message, bool isError = false);
+
 private:
     void SyncToLua   (SceneEntity& e);
     void SyncFromLua (SceneEntity& e);
-    bool CallEntityFunc(SceneEntity& e, const char* funcName, float arg = 0.0f);
-    void PushEntityEnv(SceneEntity& e);
+    bool CallEntityFunc(SceneEntity& e, const char* funcName, std::optional<float> arg = std::nullopt);
+    void RegisterInputApi();
 
     void* m_L = nullptr; ///< @c lua_State* stored as @c void* to keep lua.h out of downstream headers.
     bool  m_Running  = false;
-    std::string m_LastError;
+    std::string   m_LastError;
+    LogCallback   m_Log;
+    InputManager* m_Input = nullptr;
+    bool          m_KeyboardBlocked = false;
 };
