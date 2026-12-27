@@ -25,3 +25,6 @@ Makefile
 
 # Logs
 *.log
+
+# Claude Code (configuracoes locais)
+.claude/
