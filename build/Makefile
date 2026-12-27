@@ -91,6 +91,13 @@ all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Projetos\Github Projects\fractal-engine\build\CMakeFiles" 0
 .PHONY : all
 
+# The main codegen target
+codegen: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Projetos\Github Projects\fractal-engine\build\CMakeFiles" "C:\Projetos\Github Projects\fractal-engine\build\\CMakeFiles\progress.marks"
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 codegen
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Projetos\Github Projects\fractal-engine\build\CMakeFiles" 0
+.PHONY : codegen
+
 # The main clean target
 clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 clean
@@ -112,6 +119,7 @@ preinstall/fast:
 
 # clear depends
 depend:
+	$(CMAKE_COMMAND) -P "C:\Projetos\Github Projects\fractal-engine\build\CMakeFiles\VerifyGlobs.cmake"
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 1
 .PHONY : depend
 
@@ -125,320 +133,1022 @@ glad: cmake_check_build_system
 
 # fast build rule for target.
 glad/fast:
-	$(MAKE) $(MAKESILENT) -f src\third_party\CMakeFiles\glad.dir\build.make src/third_party/CMakeFiles/glad.dir/build
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/build
 .PHONY : glad/fast
 
 #=============================================================================
-# Target rules for targets named FractalEngine_App
+# Target rules for targets named imgui
 
 # Build rule for target.
-FractalEngine_App: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_App
-.PHONY : FractalEngine_App
+imgui: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 imgui
+.PHONY : imgui
 
 # fast build rule for target.
-FractalEngine_App/fast:
-	$(MAKE) $(MAKESILENT) -f src\CMakeFiles\FractalEngine_App.dir\build.make src/CMakeFiles/FractalEngine_App.dir/build
-.PHONY : FractalEngine_App/fast
+imgui/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/build
+.PHONY : imgui/fast
 
 #=============================================================================
-# Target rules for targets named FractalEngine_Core
+# Target rules for targets named imguizmo
 
 # Build rule for target.
-FractalEngine_Core: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Core
-.PHONY : FractalEngine_Core
+imguizmo: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 imguizmo
+.PHONY : imguizmo
 
 # fast build rule for target.
-FractalEngine_Core/fast:
-	$(MAKE) $(MAKESILENT) -f src\core\CMakeFiles\FractalEngine_Core.dir\build.make src/core/CMakeFiles/FractalEngine_Core.dir/build
-.PHONY : FractalEngine_Core/fast
+imguizmo/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imguizmo.dir\build.make CMakeFiles/imguizmo.dir/build
+.PHONY : imguizmo/fast
 
 #=============================================================================
-# Target rules for targets named FractalEngine_Graphics
+# Target rules for targets named FractalEngineLib
 
 # Build rule for target.
-FractalEngine_Graphics: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Graphics
-.PHONY : FractalEngine_Graphics
+FractalEngineLib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngineLib
+.PHONY : FractalEngineLib
 
 # fast build rule for target.
-FractalEngine_Graphics/fast:
-	$(MAKE) $(MAKESILENT) -f src\graphics\CMakeFiles\FractalEngine_Graphics.dir\build.make src/graphics/CMakeFiles/FractalEngine_Graphics.dir/build
-.PHONY : FractalEngine_Graphics/fast
+FractalEngineLib/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/build
+.PHONY : FractalEngineLib/fast
 
 #=============================================================================
-# Target rules for targets named FractalEngine_Renderer
+# Target rules for targets named FractalEngine
 
 # Build rule for target.
-FractalEngine_Renderer: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Renderer
-.PHONY : FractalEngine_Renderer
+FractalEngine: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine
+.PHONY : FractalEngine
 
 # fast build rule for target.
-FractalEngine_Renderer/fast:
-	$(MAKE) $(MAKESILENT) -f src\renderer\CMakeFiles\FractalEngine_Renderer.dir\build.make src/renderer/CMakeFiles/FractalEngine_Renderer.dir/build
-.PHONY : FractalEngine_Renderer/fast
+FractalEngine/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngine.dir\build.make CMakeFiles/FractalEngine.dir/build
+.PHONY : FractalEngine/fast
 
 #=============================================================================
-# Target rules for targets named FractalEngine_Renderer_Backends_Opengl
+# Target rules for targets named zlibstatic
 
 # Build rule for target.
-FractalEngine_Renderer_Backends_Opengl: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Renderer_Backends_Opengl
-.PHONY : FractalEngine_Renderer_Backends_Opengl
+zlibstatic: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 zlibstatic
+.PHONY : zlibstatic
 
 # fast build rule for target.
-FractalEngine_Renderer_Backends_Opengl/fast:
-	$(MAKE) $(MAKESILENT) -f src\renderer\backends\opengl\CMakeFiles\FractalEngine_Renderer_Backends_Opengl.dir\build.make src/renderer/backends/opengl/CMakeFiles/FractalEngine_Renderer_Backends_Opengl.dir/build
-.PHONY : FractalEngine_Renderer_Backends_Opengl/fast
+zlibstatic/fast:
+	$(MAKE) $(MAKESILENT) -f include\third_party\assimp\contrib\zlib\CMakeFiles\zlibstatic.dir\build.make include/third_party/assimp/contrib/zlib/CMakeFiles/zlibstatic.dir/build
+.PHONY : zlibstatic/fast
 
 #=============================================================================
-# Target rules for targets named FractalEngine_Renderer_Backends_Vulkan
+# Target rules for targets named assimp
 
 # Build rule for target.
-FractalEngine_Renderer_Backends_Vulkan: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Renderer_Backends_Vulkan
-.PHONY : FractalEngine_Renderer_Backends_Vulkan
+assimp: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 assimp
+.PHONY : assimp
 
 # fast build rule for target.
-FractalEngine_Renderer_Backends_Vulkan/fast:
-	$(MAKE) $(MAKESILENT) -f src\renderer\backends\vulkan\CMakeFiles\FractalEngine_Renderer_Backends_Vulkan.dir\build.make src/renderer/backends/vulkan/CMakeFiles/FractalEngine_Renderer_Backends_Vulkan.dir/build
-.PHONY : FractalEngine_Renderer_Backends_Vulkan/fast
+assimp/fast:
+	$(MAKE) $(MAKESILENT) -f include\third_party\assimp\code\CMakeFiles\assimp.dir\build.make include/third_party/assimp/code/CMakeFiles/assimp.dir/build
+.PHONY : assimp/fast
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Scene
+include/third_party/glad/src/glad.obj: include/third_party/glad/src/glad.c.obj
+.PHONY : include/third_party/glad/src/glad.obj
 
-# Build rule for target.
-FractalEngine_Scene: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Scene
-.PHONY : FractalEngine_Scene
+# target to build an object file
+include/third_party/glad/src/glad.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/include/third_party/glad/src/glad.c.obj
+.PHONY : include/third_party/glad/src/glad.c.obj
 
-# fast build rule for target.
-FractalEngine_Scene/fast:
-	$(MAKE) $(MAKESILENT) -f src\scene\CMakeFiles\FractalEngine_Scene.dir\build.make src/scene/CMakeFiles/FractalEngine_Scene.dir/build
-.PHONY : FractalEngine_Scene/fast
+include/third_party/glad/src/glad.i: include/third_party/glad/src/glad.c.i
+.PHONY : include/third_party/glad/src/glad.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Scene_Ecs
+# target to preprocess a source file
+include/third_party/glad/src/glad.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/include/third_party/glad/src/glad.c.i
+.PHONY : include/third_party/glad/src/glad.c.i
 
-# Build rule for target.
-FractalEngine_Scene_Ecs: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Scene_Ecs
-.PHONY : FractalEngine_Scene_Ecs
+include/third_party/glad/src/glad.s: include/third_party/glad/src/glad.c.s
+.PHONY : include/third_party/glad/src/glad.s
 
-# fast build rule for target.
-FractalEngine_Scene_Ecs/fast:
-	$(MAKE) $(MAKESILENT) -f src\scene\ecs\CMakeFiles\FractalEngine_Scene_Ecs.dir\build.make src/scene/ecs/CMakeFiles/FractalEngine_Scene_Ecs.dir/build
-.PHONY : FractalEngine_Scene_Ecs/fast
+# target to generate assembly for a file
+include/third_party/glad/src/glad.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\glad.dir\build.make CMakeFiles/glad.dir/include/third_party/glad/src/glad.c.s
+.PHONY : include/third_party/glad/src/glad.c.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Physics
+include/third_party/imgui/backends/imgui_impl_glfw.obj: include/third_party/imgui/backends/imgui_impl_glfw.cpp.obj
+.PHONY : include/third_party/imgui/backends/imgui_impl_glfw.obj
 
-# Build rule for target.
-FractalEngine_Physics: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Physics
-.PHONY : FractalEngine_Physics
+# target to build an object file
+include/third_party/imgui/backends/imgui_impl_glfw.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/backends/imgui_impl_glfw.cpp.obj
+.PHONY : include/third_party/imgui/backends/imgui_impl_glfw.cpp.obj
 
-# fast build rule for target.
-FractalEngine_Physics/fast:
-	$(MAKE) $(MAKESILENT) -f src\physics\CMakeFiles\FractalEngine_Physics.dir\build.make src/physics/CMakeFiles/FractalEngine_Physics.dir/build
-.PHONY : FractalEngine_Physics/fast
+include/third_party/imgui/backends/imgui_impl_glfw.i: include/third_party/imgui/backends/imgui_impl_glfw.cpp.i
+.PHONY : include/third_party/imgui/backends/imgui_impl_glfw.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Physics_Collision
+# target to preprocess a source file
+include/third_party/imgui/backends/imgui_impl_glfw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/backends/imgui_impl_glfw.cpp.i
+.PHONY : include/third_party/imgui/backends/imgui_impl_glfw.cpp.i
 
-# Build rule for target.
-FractalEngine_Physics_Collision: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Physics_Collision
-.PHONY : FractalEngine_Physics_Collision
+include/third_party/imgui/backends/imgui_impl_glfw.s: include/third_party/imgui/backends/imgui_impl_glfw.cpp.s
+.PHONY : include/third_party/imgui/backends/imgui_impl_glfw.s
 
-# fast build rule for target.
-FractalEngine_Physics_Collision/fast:
-	$(MAKE) $(MAKESILENT) -f src\physics\collision\CMakeFiles\FractalEngine_Physics_Collision.dir\build.make src/physics/collision/CMakeFiles/FractalEngine_Physics_Collision.dir/build
-.PHONY : FractalEngine_Physics_Collision/fast
+# target to generate assembly for a file
+include/third_party/imgui/backends/imgui_impl_glfw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/backends/imgui_impl_glfw.cpp.s
+.PHONY : include/third_party/imgui/backends/imgui_impl_glfw.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Physics_Dynamics
+include/third_party/imgui/backends/imgui_impl_opengl3.obj: include/third_party/imgui/backends/imgui_impl_opengl3.cpp.obj
+.PHONY : include/third_party/imgui/backends/imgui_impl_opengl3.obj
 
-# Build rule for target.
-FractalEngine_Physics_Dynamics: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Physics_Dynamics
-.PHONY : FractalEngine_Physics_Dynamics
+# target to build an object file
+include/third_party/imgui/backends/imgui_impl_opengl3.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/backends/imgui_impl_opengl3.cpp.obj
+.PHONY : include/third_party/imgui/backends/imgui_impl_opengl3.cpp.obj
 
-# fast build rule for target.
-FractalEngine_Physics_Dynamics/fast:
-	$(MAKE) $(MAKESILENT) -f src\physics\dynamics\CMakeFiles\FractalEngine_Physics_Dynamics.dir\build.make src/physics/dynamics/CMakeFiles/FractalEngine_Physics_Dynamics.dir/build
-.PHONY : FractalEngine_Physics_Dynamics/fast
+include/third_party/imgui/backends/imgui_impl_opengl3.i: include/third_party/imgui/backends/imgui_impl_opengl3.cpp.i
+.PHONY : include/third_party/imgui/backends/imgui_impl_opengl3.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Input
+# target to preprocess a source file
+include/third_party/imgui/backends/imgui_impl_opengl3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/backends/imgui_impl_opengl3.cpp.i
+.PHONY : include/third_party/imgui/backends/imgui_impl_opengl3.cpp.i
 
-# Build rule for target.
-FractalEngine_Input: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Input
-.PHONY : FractalEngine_Input
+include/third_party/imgui/backends/imgui_impl_opengl3.s: include/third_party/imgui/backends/imgui_impl_opengl3.cpp.s
+.PHONY : include/third_party/imgui/backends/imgui_impl_opengl3.s
 
-# fast build rule for target.
-FractalEngine_Input/fast:
-	$(MAKE) $(MAKESILENT) -f src\input\CMakeFiles\FractalEngine_Input.dir\build.make src/input/CMakeFiles/FractalEngine_Input.dir/build
-.PHONY : FractalEngine_Input/fast
+# target to generate assembly for a file
+include/third_party/imgui/backends/imgui_impl_opengl3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/backends/imgui_impl_opengl3.cpp.s
+.PHONY : include/third_party/imgui/backends/imgui_impl_opengl3.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_World
+include/third_party/imgui/imgui.obj: include/third_party/imgui/imgui.cpp.obj
+.PHONY : include/third_party/imgui/imgui.obj
 
-# Build rule for target.
-FractalEngine_World: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_World
-.PHONY : FractalEngine_World
+# target to build an object file
+include/third_party/imgui/imgui.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui.cpp.obj
+.PHONY : include/third_party/imgui/imgui.cpp.obj
 
-# fast build rule for target.
-FractalEngine_World/fast:
-	$(MAKE) $(MAKESILENT) -f src\world\CMakeFiles\FractalEngine_World.dir\build.make src/world/CMakeFiles/FractalEngine_World.dir/build
-.PHONY : FractalEngine_World/fast
+include/third_party/imgui/imgui.i: include/third_party/imgui/imgui.cpp.i
+.PHONY : include/third_party/imgui/imgui.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_World_Terrain
+# target to preprocess a source file
+include/third_party/imgui/imgui.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui.cpp.i
+.PHONY : include/third_party/imgui/imgui.cpp.i
 
-# Build rule for target.
-FractalEngine_World_Terrain: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_World_Terrain
-.PHONY : FractalEngine_World_Terrain
+include/third_party/imgui/imgui.s: include/third_party/imgui/imgui.cpp.s
+.PHONY : include/third_party/imgui/imgui.s
 
-# fast build rule for target.
-FractalEngine_World_Terrain/fast:
-	$(MAKE) $(MAKESILENT) -f src\world\terrain\CMakeFiles\FractalEngine_World_Terrain.dir\build.make src/world/terrain/CMakeFiles/FractalEngine_World_Terrain.dir/build
-.PHONY : FractalEngine_World_Terrain/fast
+# target to generate assembly for a file
+include/third_party/imgui/imgui.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui.cpp.s
+.PHONY : include/third_party/imgui/imgui.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_World_Streaming
+include/third_party/imgui/imgui_draw.obj: include/third_party/imgui/imgui_draw.cpp.obj
+.PHONY : include/third_party/imgui/imgui_draw.obj
 
-# Build rule for target.
-FractalEngine_World_Streaming: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_World_Streaming
-.PHONY : FractalEngine_World_Streaming
+# target to build an object file
+include/third_party/imgui/imgui_draw.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_draw.cpp.obj
+.PHONY : include/third_party/imgui/imgui_draw.cpp.obj
 
-# fast build rule for target.
-FractalEngine_World_Streaming/fast:
-	$(MAKE) $(MAKESILENT) -f src\world\streaming\CMakeFiles\FractalEngine_World_Streaming.dir\build.make src/world/streaming/CMakeFiles/FractalEngine_World_Streaming.dir/build
-.PHONY : FractalEngine_World_Streaming/fast
+include/third_party/imgui/imgui_draw.i: include/third_party/imgui/imgui_draw.cpp.i
+.PHONY : include/third_party/imgui/imgui_draw.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Audio
+# target to preprocess a source file
+include/third_party/imgui/imgui_draw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_draw.cpp.i
+.PHONY : include/third_party/imgui/imgui_draw.cpp.i
 
-# Build rule for target.
-FractalEngine_Audio: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Audio
-.PHONY : FractalEngine_Audio
+include/third_party/imgui/imgui_draw.s: include/third_party/imgui/imgui_draw.cpp.s
+.PHONY : include/third_party/imgui/imgui_draw.s
 
-# fast build rule for target.
-FractalEngine_Audio/fast:
-	$(MAKE) $(MAKESILENT) -f src\audio\CMakeFiles\FractalEngine_Audio.dir\build.make src/audio/CMakeFiles/FractalEngine_Audio.dir/build
-.PHONY : FractalEngine_Audio/fast
+# target to generate assembly for a file
+include/third_party/imgui/imgui_draw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_draw.cpp.s
+.PHONY : include/third_party/imgui/imgui_draw.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Ui
+include/third_party/imgui/imgui_tables.obj: include/third_party/imgui/imgui_tables.cpp.obj
+.PHONY : include/third_party/imgui/imgui_tables.obj
 
-# Build rule for target.
-FractalEngine_Ui: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Ui
-.PHONY : FractalEngine_Ui
+# target to build an object file
+include/third_party/imgui/imgui_tables.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_tables.cpp.obj
+.PHONY : include/third_party/imgui/imgui_tables.cpp.obj
 
-# fast build rule for target.
-FractalEngine_Ui/fast:
-	$(MAKE) $(MAKESILENT) -f src\ui\CMakeFiles\FractalEngine_Ui.dir\build.make src/ui/CMakeFiles/FractalEngine_Ui.dir/build
-.PHONY : FractalEngine_Ui/fast
+include/third_party/imgui/imgui_tables.i: include/third_party/imgui/imgui_tables.cpp.i
+.PHONY : include/third_party/imgui/imgui_tables.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Scripting
+# target to preprocess a source file
+include/third_party/imgui/imgui_tables.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_tables.cpp.i
+.PHONY : include/third_party/imgui/imgui_tables.cpp.i
 
-# Build rule for target.
-FractalEngine_Scripting: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Scripting
-.PHONY : FractalEngine_Scripting
+include/third_party/imgui/imgui_tables.s: include/third_party/imgui/imgui_tables.cpp.s
+.PHONY : include/third_party/imgui/imgui_tables.s
 
-# fast build rule for target.
-FractalEngine_Scripting/fast:
-	$(MAKE) $(MAKESILENT) -f src\scripting\CMakeFiles\FractalEngine_Scripting.dir\build.make src/scripting/CMakeFiles/FractalEngine_Scripting.dir/build
-.PHONY : FractalEngine_Scripting/fast
+# target to generate assembly for a file
+include/third_party/imgui/imgui_tables.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_tables.cpp.s
+.PHONY : include/third_party/imgui/imgui_tables.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Math
+include/third_party/imgui/imgui_widgets.obj: include/third_party/imgui/imgui_widgets.cpp.obj
+.PHONY : include/third_party/imgui/imgui_widgets.obj
 
-# Build rule for target.
-FractalEngine_Math: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Math
-.PHONY : FractalEngine_Math
+# target to build an object file
+include/third_party/imgui/imgui_widgets.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_widgets.cpp.obj
+.PHONY : include/third_party/imgui/imgui_widgets.cpp.obj
 
-# fast build rule for target.
-FractalEngine_Math/fast:
-	$(MAKE) $(MAKESILENT) -f src\math\CMakeFiles\FractalEngine_Math.dir\build.make src/math/CMakeFiles/FractalEngine_Math.dir/build
-.PHONY : FractalEngine_Math/fast
+include/third_party/imgui/imgui_widgets.i: include/third_party/imgui/imgui_widgets.cpp.i
+.PHONY : include/third_party/imgui/imgui_widgets.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Utils
+# target to preprocess a source file
+include/third_party/imgui/imgui_widgets.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_widgets.cpp.i
+.PHONY : include/third_party/imgui/imgui_widgets.cpp.i
 
-# Build rule for target.
-FractalEngine_Utils: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Utils
-.PHONY : FractalEngine_Utils
+include/third_party/imgui/imgui_widgets.s: include/third_party/imgui/imgui_widgets.cpp.s
+.PHONY : include/third_party/imgui/imgui_widgets.s
 
-# fast build rule for target.
-FractalEngine_Utils/fast:
-	$(MAKE) $(MAKESILENT) -f src\utils\CMakeFiles\FractalEngine_Utils.dir\build.make src/utils/CMakeFiles/FractalEngine_Utils.dir/build
-.PHONY : FractalEngine_Utils/fast
+# target to generate assembly for a file
+include/third_party/imgui/imgui_widgets.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imgui.dir\build.make CMakeFiles/imgui.dir/include/third_party/imgui/imgui_widgets.cpp.s
+.PHONY : include/third_party/imgui/imgui_widgets.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Platform
+include/third_party/imguizmo/ImGuizmo.obj: include/third_party/imguizmo/ImGuizmo.cpp.obj
+.PHONY : include/third_party/imguizmo/ImGuizmo.obj
 
-# Build rule for target.
-FractalEngine_Platform: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Platform
-.PHONY : FractalEngine_Platform
+# target to build an object file
+include/third_party/imguizmo/ImGuizmo.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imguizmo.dir\build.make CMakeFiles/imguizmo.dir/include/third_party/imguizmo/ImGuizmo.cpp.obj
+.PHONY : include/third_party/imguizmo/ImGuizmo.cpp.obj
 
-# fast build rule for target.
-FractalEngine_Platform/fast:
-	$(MAKE) $(MAKESILENT) -f src\platform\CMakeFiles\FractalEngine_Platform.dir\build.make src/platform/CMakeFiles/FractalEngine_Platform.dir/build
-.PHONY : FractalEngine_Platform/fast
+include/third_party/imguizmo/ImGuizmo.i: include/third_party/imguizmo/ImGuizmo.cpp.i
+.PHONY : include/third_party/imguizmo/ImGuizmo.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Platform_Win32
+# target to preprocess a source file
+include/third_party/imguizmo/ImGuizmo.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imguizmo.dir\build.make CMakeFiles/imguizmo.dir/include/third_party/imguizmo/ImGuizmo.cpp.i
+.PHONY : include/third_party/imguizmo/ImGuizmo.cpp.i
 
-# Build rule for target.
-FractalEngine_Platform_Win32: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Platform_Win32
-.PHONY : FractalEngine_Platform_Win32
+include/third_party/imguizmo/ImGuizmo.s: include/third_party/imguizmo/ImGuizmo.cpp.s
+.PHONY : include/third_party/imguizmo/ImGuizmo.s
 
-# fast build rule for target.
-FractalEngine_Platform_Win32/fast:
-	$(MAKE) $(MAKESILENT) -f src\platform\win32\CMakeFiles\FractalEngine_Platform_Win32.dir\build.make src/platform/win32/CMakeFiles/FractalEngine_Platform_Win32.dir/build
-.PHONY : FractalEngine_Platform_Win32/fast
+# target to generate assembly for a file
+include/third_party/imguizmo/ImGuizmo.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\imguizmo.dir\build.make CMakeFiles/imguizmo.dir/include/third_party/imguizmo/ImGuizmo.cpp.s
+.PHONY : include/third_party/imguizmo/ImGuizmo.cpp.s
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Platform_Linux
+src/audio/AudioEngine.obj: src/audio/AudioEngine.cpp.obj
+.PHONY : src/audio/AudioEngine.obj
 
-# Build rule for target.
-FractalEngine_Platform_Linux: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Platform_Linux
-.PHONY : FractalEngine_Platform_Linux
+# target to build an object file
+src/audio/AudioEngine.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/audio/AudioEngine.cpp.obj
+.PHONY : src/audio/AudioEngine.cpp.obj
 
-# fast build rule for target.
-FractalEngine_Platform_Linux/fast:
-	$(MAKE) $(MAKESILENT) -f src\platform\linux\CMakeFiles\FractalEngine_Platform_Linux.dir\build.make src/platform/linux/CMakeFiles/FractalEngine_Platform_Linux.dir/build
-.PHONY : FractalEngine_Platform_Linux/fast
+src/audio/AudioEngine.i: src/audio/AudioEngine.cpp.i
+.PHONY : src/audio/AudioEngine.i
 
-#=============================================================================
-# Target rules for targets named FractalEngine_Platform_Macos
+# target to preprocess a source file
+src/audio/AudioEngine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/audio/AudioEngine.cpp.i
+.PHONY : src/audio/AudioEngine.cpp.i
 
-# Build rule for target.
-FractalEngine_Platform_Macos: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 FractalEngine_Platform_Macos
-.PHONY : FractalEngine_Platform_Macos
+src/audio/AudioEngine.s: src/audio/AudioEngine.cpp.s
+.PHONY : src/audio/AudioEngine.s
 
-# fast build rule for target.
-FractalEngine_Platform_Macos/fast:
-	$(MAKE) $(MAKESILENT) -f src\platform\macos\CMakeFiles\FractalEngine_Platform_Macos.dir\build.make src/platform/macos/CMakeFiles/FractalEngine_Platform_Macos.dir/build
-.PHONY : FractalEngine_Platform_Macos/fast
+# target to generate assembly for a file
+src/audio/AudioEngine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/audio/AudioEngine.cpp.s
+.PHONY : src/audio/AudioEngine.cpp.s
+
+src/core/Application.obj: src/core/Application.cpp.obj
+.PHONY : src/core/Application.obj
+
+# target to build an object file
+src/core/Application.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/core/Application.cpp.obj
+.PHONY : src/core/Application.cpp.obj
+
+src/core/Application.i: src/core/Application.cpp.i
+.PHONY : src/core/Application.i
+
+# target to preprocess a source file
+src/core/Application.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/core/Application.cpp.i
+.PHONY : src/core/Application.cpp.i
+
+src/core/Application.s: src/core/Application.cpp.s
+.PHONY : src/core/Application.s
+
+# target to generate assembly for a file
+src/core/Application.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/core/Application.cpp.s
+.PHONY : src/core/Application.cpp.s
+
+src/core/Window.obj: src/core/Window.cpp.obj
+.PHONY : src/core/Window.obj
+
+# target to build an object file
+src/core/Window.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/core/Window.cpp.obj
+.PHONY : src/core/Window.cpp.obj
+
+src/core/Window.i: src/core/Window.cpp.i
+.PHONY : src/core/Window.i
+
+# target to preprocess a source file
+src/core/Window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/core/Window.cpp.i
+.PHONY : src/core/Window.cpp.i
+
+src/core/Window.s: src/core/Window.cpp.s
+.PHONY : src/core/Window.s
+
+# target to generate assembly for a file
+src/core/Window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/core/Window.cpp.s
+.PHONY : src/core/Window.cpp.s
+
+src/graphics/EditorCamera.obj: src/graphics/EditorCamera.cpp.obj
+.PHONY : src/graphics/EditorCamera.obj
+
+# target to build an object file
+src/graphics/EditorCamera.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/EditorCamera.cpp.obj
+.PHONY : src/graphics/EditorCamera.cpp.obj
+
+src/graphics/EditorCamera.i: src/graphics/EditorCamera.cpp.i
+.PHONY : src/graphics/EditorCamera.i
+
+# target to preprocess a source file
+src/graphics/EditorCamera.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/EditorCamera.cpp.i
+.PHONY : src/graphics/EditorCamera.cpp.i
+
+src/graphics/EditorCamera.s: src/graphics/EditorCamera.cpp.s
+.PHONY : src/graphics/EditorCamera.s
+
+# target to generate assembly for a file
+src/graphics/EditorCamera.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/EditorCamera.cpp.s
+.PHONY : src/graphics/EditorCamera.cpp.s
+
+src/graphics/GLUtils.obj: src/graphics/GLUtils.cpp.obj
+.PHONY : src/graphics/GLUtils.obj
+
+# target to build an object file
+src/graphics/GLUtils.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/GLUtils.cpp.obj
+.PHONY : src/graphics/GLUtils.cpp.obj
+
+src/graphics/GLUtils.i: src/graphics/GLUtils.cpp.i
+.PHONY : src/graphics/GLUtils.i
+
+# target to preprocess a source file
+src/graphics/GLUtils.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/GLUtils.cpp.i
+.PHONY : src/graphics/GLUtils.cpp.i
+
+src/graphics/GLUtils.s: src/graphics/GLUtils.cpp.s
+.PHONY : src/graphics/GLUtils.s
+
+# target to generate assembly for a file
+src/graphics/GLUtils.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/GLUtils.cpp.s
+.PHONY : src/graphics/GLUtils.cpp.s
+
+src/graphics/Material.obj: src/graphics/Material.cpp.obj
+.PHONY : src/graphics/Material.obj
+
+# target to build an object file
+src/graphics/Material.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Material.cpp.obj
+.PHONY : src/graphics/Material.cpp.obj
+
+src/graphics/Material.i: src/graphics/Material.cpp.i
+.PHONY : src/graphics/Material.i
+
+# target to preprocess a source file
+src/graphics/Material.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Material.cpp.i
+.PHONY : src/graphics/Material.cpp.i
+
+src/graphics/Material.s: src/graphics/Material.cpp.s
+.PHONY : src/graphics/Material.s
+
+# target to generate assembly for a file
+src/graphics/Material.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Material.cpp.s
+.PHONY : src/graphics/Material.cpp.s
+
+src/graphics/SceneRenderer.obj: src/graphics/SceneRenderer.cpp.obj
+.PHONY : src/graphics/SceneRenderer.obj
+
+# target to build an object file
+src/graphics/SceneRenderer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/SceneRenderer.cpp.obj
+.PHONY : src/graphics/SceneRenderer.cpp.obj
+
+src/graphics/SceneRenderer.i: src/graphics/SceneRenderer.cpp.i
+.PHONY : src/graphics/SceneRenderer.i
+
+# target to preprocess a source file
+src/graphics/SceneRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/SceneRenderer.cpp.i
+.PHONY : src/graphics/SceneRenderer.cpp.i
+
+src/graphics/SceneRenderer.s: src/graphics/SceneRenderer.cpp.s
+.PHONY : src/graphics/SceneRenderer.s
+
+# target to generate assembly for a file
+src/graphics/SceneRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/SceneRenderer.cpp.s
+.PHONY : src/graphics/SceneRenderer.cpp.s
+
+src/graphics/Shader.obj: src/graphics/Shader.cpp.obj
+.PHONY : src/graphics/Shader.obj
+
+# target to build an object file
+src/graphics/Shader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Shader.cpp.obj
+.PHONY : src/graphics/Shader.cpp.obj
+
+src/graphics/Shader.i: src/graphics/Shader.cpp.i
+.PHONY : src/graphics/Shader.i
+
+# target to preprocess a source file
+src/graphics/Shader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Shader.cpp.i
+.PHONY : src/graphics/Shader.cpp.i
+
+src/graphics/Shader.s: src/graphics/Shader.cpp.s
+.PHONY : src/graphics/Shader.s
+
+# target to generate assembly for a file
+src/graphics/Shader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Shader.cpp.s
+.PHONY : src/graphics/Shader.cpp.s
+
+src/graphics/SkyRenderer.obj: src/graphics/SkyRenderer.cpp.obj
+.PHONY : src/graphics/SkyRenderer.obj
+
+# target to build an object file
+src/graphics/SkyRenderer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/SkyRenderer.cpp.obj
+.PHONY : src/graphics/SkyRenderer.cpp.obj
+
+src/graphics/SkyRenderer.i: src/graphics/SkyRenderer.cpp.i
+.PHONY : src/graphics/SkyRenderer.i
+
+# target to preprocess a source file
+src/graphics/SkyRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/SkyRenderer.cpp.i
+.PHONY : src/graphics/SkyRenderer.cpp.i
+
+src/graphics/SkyRenderer.s: src/graphics/SkyRenderer.cpp.s
+.PHONY : src/graphics/SkyRenderer.s
+
+# target to generate assembly for a file
+src/graphics/SkyRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/SkyRenderer.cpp.s
+.PHONY : src/graphics/SkyRenderer.cpp.s
+
+src/graphics/Texture.obj: src/graphics/Texture.cpp.obj
+.PHONY : src/graphics/Texture.obj
+
+# target to build an object file
+src/graphics/Texture.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Texture.cpp.obj
+.PHONY : src/graphics/Texture.cpp.obj
+
+src/graphics/Texture.i: src/graphics/Texture.cpp.i
+.PHONY : src/graphics/Texture.i
+
+# target to preprocess a source file
+src/graphics/Texture.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Texture.cpp.i
+.PHONY : src/graphics/Texture.cpp.i
+
+src/graphics/Texture.s: src/graphics/Texture.cpp.s
+.PHONY : src/graphics/Texture.s
+
+# target to generate assembly for a file
+src/graphics/Texture.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/Texture.cpp.s
+.PHONY : src/graphics/Texture.cpp.s
+
+src/graphics/TextureLoader.obj: src/graphics/TextureLoader.cpp.obj
+.PHONY : src/graphics/TextureLoader.obj
+
+# target to build an object file
+src/graphics/TextureLoader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/TextureLoader.cpp.obj
+.PHONY : src/graphics/TextureLoader.cpp.obj
+
+src/graphics/TextureLoader.i: src/graphics/TextureLoader.cpp.i
+.PHONY : src/graphics/TextureLoader.i
+
+# target to preprocess a source file
+src/graphics/TextureLoader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/TextureLoader.cpp.i
+.PHONY : src/graphics/TextureLoader.cpp.i
+
+src/graphics/TextureLoader.s: src/graphics/TextureLoader.cpp.s
+.PHONY : src/graphics/TextureLoader.s
+
+# target to generate assembly for a file
+src/graphics/TextureLoader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/TextureLoader.cpp.s
+.PHONY : src/graphics/TextureLoader.cpp.s
+
+src/graphics/ViewportPanel.obj: src/graphics/ViewportPanel.cpp.obj
+.PHONY : src/graphics/ViewportPanel.obj
+
+# target to build an object file
+src/graphics/ViewportPanel.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/ViewportPanel.cpp.obj
+.PHONY : src/graphics/ViewportPanel.cpp.obj
+
+src/graphics/ViewportPanel.i: src/graphics/ViewportPanel.cpp.i
+.PHONY : src/graphics/ViewportPanel.i
+
+# target to preprocess a source file
+src/graphics/ViewportPanel.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/ViewportPanel.cpp.i
+.PHONY : src/graphics/ViewportPanel.cpp.i
+
+src/graphics/ViewportPanel.s: src/graphics/ViewportPanel.cpp.s
+.PHONY : src/graphics/ViewportPanel.s
+
+# target to generate assembly for a file
+src/graphics/ViewportPanel.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/ViewportPanel.cpp.s
+.PHONY : src/graphics/ViewportPanel.cpp.s
+
+src/graphics/asset_loader/Animation.obj: src/graphics/asset_loader/Animation.cpp.obj
+.PHONY : src/graphics/asset_loader/Animation.obj
+
+# target to build an object file
+src/graphics/asset_loader/Animation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Animation.cpp.obj
+.PHONY : src/graphics/asset_loader/Animation.cpp.obj
+
+src/graphics/asset_loader/Animation.i: src/graphics/asset_loader/Animation.cpp.i
+.PHONY : src/graphics/asset_loader/Animation.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/Animation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Animation.cpp.i
+.PHONY : src/graphics/asset_loader/Animation.cpp.i
+
+src/graphics/asset_loader/Animation.s: src/graphics/asset_loader/Animation.cpp.s
+.PHONY : src/graphics/asset_loader/Animation.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/Animation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Animation.cpp.s
+.PHONY : src/graphics/asset_loader/Animation.cpp.s
+
+src/graphics/asset_loader/AssetLoader.obj: src/graphics/asset_loader/AssetLoader.cpp.obj
+.PHONY : src/graphics/asset_loader/AssetLoader.obj
+
+# target to build an object file
+src/graphics/asset_loader/AssetLoader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/AssetLoader.cpp.obj
+.PHONY : src/graphics/asset_loader/AssetLoader.cpp.obj
+
+src/graphics/asset_loader/AssetLoader.i: src/graphics/asset_loader/AssetLoader.cpp.i
+.PHONY : src/graphics/asset_loader/AssetLoader.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/AssetLoader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/AssetLoader.cpp.i
+.PHONY : src/graphics/asset_loader/AssetLoader.cpp.i
+
+src/graphics/asset_loader/AssetLoader.s: src/graphics/asset_loader/AssetLoader.cpp.s
+.PHONY : src/graphics/asset_loader/AssetLoader.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/AssetLoader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/AssetLoader.cpp.s
+.PHONY : src/graphics/asset_loader/AssetLoader.cpp.s
+
+src/graphics/asset_loader/AssetManager.obj: src/graphics/asset_loader/AssetManager.cpp.obj
+.PHONY : src/graphics/asset_loader/AssetManager.obj
+
+# target to build an object file
+src/graphics/asset_loader/AssetManager.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/AssetManager.cpp.obj
+.PHONY : src/graphics/asset_loader/AssetManager.cpp.obj
+
+src/graphics/asset_loader/AssetManager.i: src/graphics/asset_loader/AssetManager.cpp.i
+.PHONY : src/graphics/asset_loader/AssetManager.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/AssetManager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/AssetManager.cpp.i
+.PHONY : src/graphics/asset_loader/AssetManager.cpp.i
+
+src/graphics/asset_loader/AssetManager.s: src/graphics/asset_loader/AssetManager.cpp.s
+.PHONY : src/graphics/asset_loader/AssetManager.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/AssetManager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/AssetManager.cpp.s
+.PHONY : src/graphics/asset_loader/AssetManager.cpp.s
+
+src/graphics/asset_loader/Mesh.obj: src/graphics/asset_loader/Mesh.cpp.obj
+.PHONY : src/graphics/asset_loader/Mesh.obj
+
+# target to build an object file
+src/graphics/asset_loader/Mesh.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Mesh.cpp.obj
+.PHONY : src/graphics/asset_loader/Mesh.cpp.obj
+
+src/graphics/asset_loader/Mesh.i: src/graphics/asset_loader/Mesh.cpp.i
+.PHONY : src/graphics/asset_loader/Mesh.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/Mesh.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Mesh.cpp.i
+.PHONY : src/graphics/asset_loader/Mesh.cpp.i
+
+src/graphics/asset_loader/Mesh.s: src/graphics/asset_loader/Mesh.cpp.s
+.PHONY : src/graphics/asset_loader/Mesh.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/Mesh.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Mesh.cpp.s
+.PHONY : src/graphics/asset_loader/Mesh.cpp.s
+
+src/graphics/asset_loader/Model.obj: src/graphics/asset_loader/Model.cpp.obj
+.PHONY : src/graphics/asset_loader/Model.obj
+
+# target to build an object file
+src/graphics/asset_loader/Model.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Model.cpp.obj
+.PHONY : src/graphics/asset_loader/Model.cpp.obj
+
+src/graphics/asset_loader/Model.i: src/graphics/asset_loader/Model.cpp.i
+.PHONY : src/graphics/asset_loader/Model.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/Model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Model.cpp.i
+.PHONY : src/graphics/asset_loader/Model.cpp.i
+
+src/graphics/asset_loader/Model.s: src/graphics/asset_loader/Model.cpp.s
+.PHONY : src/graphics/asset_loader/Model.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/Model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/Model.cpp.s
+.PHONY : src/graphics/asset_loader/Model.cpp.s
+
+src/graphics/asset_loader/ModelLoader.obj: src/graphics/asset_loader/ModelLoader.cpp.obj
+.PHONY : src/graphics/asset_loader/ModelLoader.obj
+
+# target to build an object file
+src/graphics/asset_loader/ModelLoader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/ModelLoader.cpp.obj
+.PHONY : src/graphics/asset_loader/ModelLoader.cpp.obj
+
+src/graphics/asset_loader/ModelLoader.i: src/graphics/asset_loader/ModelLoader.cpp.i
+.PHONY : src/graphics/asset_loader/ModelLoader.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/ModelLoader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/ModelLoader.cpp.i
+.PHONY : src/graphics/asset_loader/ModelLoader.cpp.i
+
+src/graphics/asset_loader/ModelLoader.s: src/graphics/asset_loader/ModelLoader.cpp.s
+.PHONY : src/graphics/asset_loader/ModelLoader.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/ModelLoader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/ModelLoader.cpp.s
+.PHONY : src/graphics/asset_loader/ModelLoader.cpp.s
+
+src/graphics/asset_loader/PrimitiveMesh.obj: src/graphics/asset_loader/PrimitiveMesh.cpp.obj
+.PHONY : src/graphics/asset_loader/PrimitiveMesh.obj
+
+# target to build an object file
+src/graphics/asset_loader/PrimitiveMesh.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/PrimitiveMesh.cpp.obj
+.PHONY : src/graphics/asset_loader/PrimitiveMesh.cpp.obj
+
+src/graphics/asset_loader/PrimitiveMesh.i: src/graphics/asset_loader/PrimitiveMesh.cpp.i
+.PHONY : src/graphics/asset_loader/PrimitiveMesh.i
+
+# target to preprocess a source file
+src/graphics/asset_loader/PrimitiveMesh.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/PrimitiveMesh.cpp.i
+.PHONY : src/graphics/asset_loader/PrimitiveMesh.cpp.i
+
+src/graphics/asset_loader/PrimitiveMesh.s: src/graphics/asset_loader/PrimitiveMesh.cpp.s
+.PHONY : src/graphics/asset_loader/PrimitiveMesh.s
+
+# target to generate assembly for a file
+src/graphics/asset_loader/PrimitiveMesh.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/graphics/asset_loader/PrimitiveMesh.cpp.s
+.PHONY : src/graphics/asset_loader/PrimitiveMesh.cpp.s
+
+src/input/InputMapper.obj: src/input/InputMapper.cpp.obj
+.PHONY : src/input/InputMapper.obj
+
+# target to build an object file
+src/input/InputMapper.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/input/InputMapper.cpp.obj
+.PHONY : src/input/InputMapper.cpp.obj
+
+src/input/InputMapper.i: src/input/InputMapper.cpp.i
+.PHONY : src/input/InputMapper.i
+
+# target to preprocess a source file
+src/input/InputMapper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/input/InputMapper.cpp.i
+.PHONY : src/input/InputMapper.cpp.i
+
+src/input/InputMapper.s: src/input/InputMapper.cpp.s
+.PHONY : src/input/InputMapper.s
+
+# target to generate assembly for a file
+src/input/InputMapper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/input/InputMapper.cpp.s
+.PHONY : src/input/InputMapper.cpp.s
+
+src/main.obj: src/main.cpp.obj
+.PHONY : src/main.obj
+
+# target to build an object file
+src/main.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngine.dir\build.make CMakeFiles/FractalEngine.dir/src/main.cpp.obj
+.PHONY : src/main.cpp.obj
+
+src/main.i: src/main.cpp.i
+.PHONY : src/main.i
+
+# target to preprocess a source file
+src/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngine.dir\build.make CMakeFiles/FractalEngine.dir/src/main.cpp.i
+.PHONY : src/main.cpp.i
+
+src/main.s: src/main.cpp.s
+.PHONY : src/main.s
+
+# target to generate assembly for a file
+src/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngine.dir\build.make CMakeFiles/FractalEngine.dir/src/main.cpp.s
+.PHONY : src/main.cpp.s
+
+src/scene/SceneFrameBuffer.obj: src/scene/SceneFrameBuffer.cpp.obj
+.PHONY : src/scene/SceneFrameBuffer.obj
+
+# target to build an object file
+src/scene/SceneFrameBuffer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/scene/SceneFrameBuffer.cpp.obj
+.PHONY : src/scene/SceneFrameBuffer.cpp.obj
+
+src/scene/SceneFrameBuffer.i: src/scene/SceneFrameBuffer.cpp.i
+.PHONY : src/scene/SceneFrameBuffer.i
+
+# target to preprocess a source file
+src/scene/SceneFrameBuffer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/scene/SceneFrameBuffer.cpp.i
+.PHONY : src/scene/SceneFrameBuffer.cpp.i
+
+src/scene/SceneFrameBuffer.s: src/scene/SceneFrameBuffer.cpp.s
+.PHONY : src/scene/SceneFrameBuffer.s
+
+# target to generate assembly for a file
+src/scene/SceneFrameBuffer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/scene/SceneFrameBuffer.cpp.s
+.PHONY : src/scene/SceneFrameBuffer.cpp.s
+
+src/scripting/ScriptEngine.obj: src/scripting/ScriptEngine.cpp.obj
+.PHONY : src/scripting/ScriptEngine.obj
+
+# target to build an object file
+src/scripting/ScriptEngine.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/scripting/ScriptEngine.cpp.obj
+.PHONY : src/scripting/ScriptEngine.cpp.obj
+
+src/scripting/ScriptEngine.i: src/scripting/ScriptEngine.cpp.i
+.PHONY : src/scripting/ScriptEngine.i
+
+# target to preprocess a source file
+src/scripting/ScriptEngine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/scripting/ScriptEngine.cpp.i
+.PHONY : src/scripting/ScriptEngine.cpp.i
+
+src/scripting/ScriptEngine.s: src/scripting/ScriptEngine.cpp.s
+.PHONY : src/scripting/ScriptEngine.s
+
+# target to generate assembly for a file
+src/scripting/ScriptEngine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/scripting/ScriptEngine.cpp.s
+.PHONY : src/scripting/ScriptEngine.cpp.s
+
+src/ui/imgui/AssetBrowser.obj: src/ui/imgui/AssetBrowser.cpp.obj
+.PHONY : src/ui/imgui/AssetBrowser.obj
+
+# target to build an object file
+src/ui/imgui/AssetBrowser.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/AssetBrowser.cpp.obj
+.PHONY : src/ui/imgui/AssetBrowser.cpp.obj
+
+src/ui/imgui/AssetBrowser.i: src/ui/imgui/AssetBrowser.cpp.i
+.PHONY : src/ui/imgui/AssetBrowser.i
+
+# target to preprocess a source file
+src/ui/imgui/AssetBrowser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/AssetBrowser.cpp.i
+.PHONY : src/ui/imgui/AssetBrowser.cpp.i
+
+src/ui/imgui/AssetBrowser.s: src/ui/imgui/AssetBrowser.cpp.s
+.PHONY : src/ui/imgui/AssetBrowser.s
+
+# target to generate assembly for a file
+src/ui/imgui/AssetBrowser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/AssetBrowser.cpp.s
+.PHONY : src/ui/imgui/AssetBrowser.cpp.s
+
+src/ui/imgui/Editor.obj: src/ui/imgui/Editor.cpp.obj
+.PHONY : src/ui/imgui/Editor.obj
+
+# target to build an object file
+src/ui/imgui/Editor.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/Editor.cpp.obj
+.PHONY : src/ui/imgui/Editor.cpp.obj
+
+src/ui/imgui/Editor.i: src/ui/imgui/Editor.cpp.i
+.PHONY : src/ui/imgui/Editor.i
+
+# target to preprocess a source file
+src/ui/imgui/Editor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/Editor.cpp.i
+.PHONY : src/ui/imgui/Editor.cpp.i
+
+src/ui/imgui/Editor.s: src/ui/imgui/Editor.cpp.s
+.PHONY : src/ui/imgui/Editor.s
+
+# target to generate assembly for a file
+src/ui/imgui/Editor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/Editor.cpp.s
+.PHONY : src/ui/imgui/Editor.cpp.s
+
+src/ui/imgui/EditorGrid.obj: src/ui/imgui/EditorGrid.cpp.obj
+.PHONY : src/ui/imgui/EditorGrid.obj
+
+# target to build an object file
+src/ui/imgui/EditorGrid.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorGrid.cpp.obj
+.PHONY : src/ui/imgui/EditorGrid.cpp.obj
+
+src/ui/imgui/EditorGrid.i: src/ui/imgui/EditorGrid.cpp.i
+.PHONY : src/ui/imgui/EditorGrid.i
+
+# target to preprocess a source file
+src/ui/imgui/EditorGrid.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorGrid.cpp.i
+.PHONY : src/ui/imgui/EditorGrid.cpp.i
+
+src/ui/imgui/EditorGrid.s: src/ui/imgui/EditorGrid.cpp.s
+.PHONY : src/ui/imgui/EditorGrid.s
+
+# target to generate assembly for a file
+src/ui/imgui/EditorGrid.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorGrid.cpp.s
+.PHONY : src/ui/imgui/EditorGrid.cpp.s
+
+src/ui/imgui/EditorHierarchy.obj: src/ui/imgui/EditorHierarchy.cpp.obj
+.PHONY : src/ui/imgui/EditorHierarchy.obj
+
+# target to build an object file
+src/ui/imgui/EditorHierarchy.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorHierarchy.cpp.obj
+.PHONY : src/ui/imgui/EditorHierarchy.cpp.obj
+
+src/ui/imgui/EditorHierarchy.i: src/ui/imgui/EditorHierarchy.cpp.i
+.PHONY : src/ui/imgui/EditorHierarchy.i
+
+# target to preprocess a source file
+src/ui/imgui/EditorHierarchy.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorHierarchy.cpp.i
+.PHONY : src/ui/imgui/EditorHierarchy.cpp.i
+
+src/ui/imgui/EditorHierarchy.s: src/ui/imgui/EditorHierarchy.cpp.s
+.PHONY : src/ui/imgui/EditorHierarchy.s
+
+# target to generate assembly for a file
+src/ui/imgui/EditorHierarchy.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorHierarchy.cpp.s
+.PHONY : src/ui/imgui/EditorHierarchy.cpp.s
+
+src/ui/imgui/EditorInspector.obj: src/ui/imgui/EditorInspector.cpp.obj
+.PHONY : src/ui/imgui/EditorInspector.obj
+
+# target to build an object file
+src/ui/imgui/EditorInspector.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorInspector.cpp.obj
+.PHONY : src/ui/imgui/EditorInspector.cpp.obj
+
+src/ui/imgui/EditorInspector.i: src/ui/imgui/EditorInspector.cpp.i
+.PHONY : src/ui/imgui/EditorInspector.i
+
+# target to preprocess a source file
+src/ui/imgui/EditorInspector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorInspector.cpp.i
+.PHONY : src/ui/imgui/EditorInspector.cpp.i
+
+src/ui/imgui/EditorInspector.s: src/ui/imgui/EditorInspector.cpp.s
+.PHONY : src/ui/imgui/EditorInspector.s
+
+# target to generate assembly for a file
+src/ui/imgui/EditorInspector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorInspector.cpp.s
+.PHONY : src/ui/imgui/EditorInspector.cpp.s
+
+src/ui/imgui/EditorProject.obj: src/ui/imgui/EditorProject.cpp.obj
+.PHONY : src/ui/imgui/EditorProject.obj
+
+# target to build an object file
+src/ui/imgui/EditorProject.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorProject.cpp.obj
+.PHONY : src/ui/imgui/EditorProject.cpp.obj
+
+src/ui/imgui/EditorProject.i: src/ui/imgui/EditorProject.cpp.i
+.PHONY : src/ui/imgui/EditorProject.i
+
+# target to preprocess a source file
+src/ui/imgui/EditorProject.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorProject.cpp.i
+.PHONY : src/ui/imgui/EditorProject.cpp.i
+
+src/ui/imgui/EditorProject.s: src/ui/imgui/EditorProject.cpp.s
+.PHONY : src/ui/imgui/EditorProject.s
+
+# target to generate assembly for a file
+src/ui/imgui/EditorProject.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorProject.cpp.s
+.PHONY : src/ui/imgui/EditorProject.cpp.s
+
+src/ui/imgui/EditorViewport.obj: src/ui/imgui/EditorViewport.cpp.obj
+.PHONY : src/ui/imgui/EditorViewport.obj
+
+# target to build an object file
+src/ui/imgui/EditorViewport.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorViewport.cpp.obj
+.PHONY : src/ui/imgui/EditorViewport.cpp.obj
+
+src/ui/imgui/EditorViewport.i: src/ui/imgui/EditorViewport.cpp.i
+.PHONY : src/ui/imgui/EditorViewport.i
+
+# target to preprocess a source file
+src/ui/imgui/EditorViewport.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorViewport.cpp.i
+.PHONY : src/ui/imgui/EditorViewport.cpp.i
+
+src/ui/imgui/EditorViewport.s: src/ui/imgui/EditorViewport.cpp.s
+.PHONY : src/ui/imgui/EditorViewport.s
+
+# target to generate assembly for a file
+src/ui/imgui/EditorViewport.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/EditorViewport.cpp.s
+.PHONY : src/ui/imgui/EditorViewport.cpp.s
+
+src/ui/imgui/GameViewport.obj: src/ui/imgui/GameViewport.cpp.obj
+.PHONY : src/ui/imgui/GameViewport.obj
+
+# target to build an object file
+src/ui/imgui/GameViewport.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/GameViewport.cpp.obj
+.PHONY : src/ui/imgui/GameViewport.cpp.obj
+
+src/ui/imgui/GameViewport.i: src/ui/imgui/GameViewport.cpp.i
+.PHONY : src/ui/imgui/GameViewport.i
+
+# target to preprocess a source file
+src/ui/imgui/GameViewport.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/GameViewport.cpp.i
+.PHONY : src/ui/imgui/GameViewport.cpp.i
+
+src/ui/imgui/GameViewport.s: src/ui/imgui/GameViewport.cpp.s
+.PHONY : src/ui/imgui/GameViewport.s
+
+# target to generate assembly for a file
+src/ui/imgui/GameViewport.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\FractalEngineLib.dir\build.make CMakeFiles/FractalEngineLib.dir/src/ui/imgui/GameViewport.cpp.s
+.PHONY : src/ui/imgui/GameViewport.cpp.s
 
 # Help Target
 help:
@@ -446,33 +1156,133 @@ help:
 	@echo ... all (the default if no target is provided)
 	@echo ... clean
 	@echo ... depend
+	@echo ... codegen
 	@echo ... edit_cache
 	@echo ... rebuild_cache
-	@echo ... FractalEngine_App
-	@echo ... FractalEngine_Audio
-	@echo ... FractalEngine_Core
-	@echo ... FractalEngine_Graphics
-	@echo ... FractalEngine_Input
-	@echo ... FractalEngine_Math
-	@echo ... FractalEngine_Physics
-	@echo ... FractalEngine_Physics_Collision
-	@echo ... FractalEngine_Physics_Dynamics
-	@echo ... FractalEngine_Platform
-	@echo ... FractalEngine_Platform_Linux
-	@echo ... FractalEngine_Platform_Macos
-	@echo ... FractalEngine_Platform_Win32
-	@echo ... FractalEngine_Renderer
-	@echo ... FractalEngine_Renderer_Backends_Opengl
-	@echo ... FractalEngine_Renderer_Backends_Vulkan
-	@echo ... FractalEngine_Scene
-	@echo ... FractalEngine_Scene_Ecs
-	@echo ... FractalEngine_Scripting
-	@echo ... FractalEngine_Ui
-	@echo ... FractalEngine_Utils
-	@echo ... FractalEngine_World
-	@echo ... FractalEngine_World_Streaming
-	@echo ... FractalEngine_World_Terrain
+	@echo ... FractalEngine
+	@echo ... FractalEngineLib
+	@echo ... assimp
 	@echo ... glad
+	@echo ... imgui
+	@echo ... imguizmo
+	@echo ... zlibstatic
+	@echo ... include/third_party/glad/src/glad.obj
+	@echo ... include/third_party/glad/src/glad.i
+	@echo ... include/third_party/glad/src/glad.s
+	@echo ... include/third_party/imgui/backends/imgui_impl_glfw.obj
+	@echo ... include/third_party/imgui/backends/imgui_impl_glfw.i
+	@echo ... include/third_party/imgui/backends/imgui_impl_glfw.s
+	@echo ... include/third_party/imgui/backends/imgui_impl_opengl3.obj
+	@echo ... include/third_party/imgui/backends/imgui_impl_opengl3.i
+	@echo ... include/third_party/imgui/backends/imgui_impl_opengl3.s
+	@echo ... include/third_party/imgui/imgui.obj
+	@echo ... include/third_party/imgui/imgui.i
+	@echo ... include/third_party/imgui/imgui.s
+	@echo ... include/third_party/imgui/imgui_draw.obj
+	@echo ... include/third_party/imgui/imgui_draw.i
+	@echo ... include/third_party/imgui/imgui_draw.s
+	@echo ... include/third_party/imgui/imgui_tables.obj
+	@echo ... include/third_party/imgui/imgui_tables.i
+	@echo ... include/third_party/imgui/imgui_tables.s
+	@echo ... include/third_party/imgui/imgui_widgets.obj
+	@echo ... include/third_party/imgui/imgui_widgets.i
+	@echo ... include/third_party/imgui/imgui_widgets.s
+	@echo ... include/third_party/imguizmo/ImGuizmo.obj
+	@echo ... include/third_party/imguizmo/ImGuizmo.i
+	@echo ... include/third_party/imguizmo/ImGuizmo.s
+	@echo ... src/audio/AudioEngine.obj
+	@echo ... src/audio/AudioEngine.i
+	@echo ... src/audio/AudioEngine.s
+	@echo ... src/core/Application.obj
+	@echo ... src/core/Application.i
+	@echo ... src/core/Application.s
+	@echo ... src/core/Window.obj
+	@echo ... src/core/Window.i
+	@echo ... src/core/Window.s
+	@echo ... src/graphics/EditorCamera.obj
+	@echo ... src/graphics/EditorCamera.i
+	@echo ... src/graphics/EditorCamera.s
+	@echo ... src/graphics/GLUtils.obj
+	@echo ... src/graphics/GLUtils.i
+	@echo ... src/graphics/GLUtils.s
+	@echo ... src/graphics/Material.obj
+	@echo ... src/graphics/Material.i
+	@echo ... src/graphics/Material.s
+	@echo ... src/graphics/SceneRenderer.obj
+	@echo ... src/graphics/SceneRenderer.i
+	@echo ... src/graphics/SceneRenderer.s
+	@echo ... src/graphics/Shader.obj
+	@echo ... src/graphics/Shader.i
+	@echo ... src/graphics/Shader.s
+	@echo ... src/graphics/SkyRenderer.obj
+	@echo ... src/graphics/SkyRenderer.i
+	@echo ... src/graphics/SkyRenderer.s
+	@echo ... src/graphics/Texture.obj
+	@echo ... src/graphics/Texture.i
+	@echo ... src/graphics/Texture.s
+	@echo ... src/graphics/TextureLoader.obj
+	@echo ... src/graphics/TextureLoader.i
+	@echo ... src/graphics/TextureLoader.s
+	@echo ... src/graphics/ViewportPanel.obj
+	@echo ... src/graphics/ViewportPanel.i
+	@echo ... src/graphics/ViewportPanel.s
+	@echo ... src/graphics/asset_loader/Animation.obj
+	@echo ... src/graphics/asset_loader/Animation.i
+	@echo ... src/graphics/asset_loader/Animation.s
+	@echo ... src/graphics/asset_loader/AssetLoader.obj
+	@echo ... src/graphics/asset_loader/AssetLoader.i
+	@echo ... src/graphics/asset_loader/AssetLoader.s
+	@echo ... src/graphics/asset_loader/AssetManager.obj
+	@echo ... src/graphics/asset_loader/AssetManager.i
+	@echo ... src/graphics/asset_loader/AssetManager.s
+	@echo ... src/graphics/asset_loader/Mesh.obj
+	@echo ... src/graphics/asset_loader/Mesh.i
+	@echo ... src/graphics/asset_loader/Mesh.s
+	@echo ... src/graphics/asset_loader/Model.obj
+	@echo ... src/graphics/asset_loader/Model.i
+	@echo ... src/graphics/asset_loader/Model.s
+	@echo ... src/graphics/asset_loader/ModelLoader.obj
+	@echo ... src/graphics/asset_loader/ModelLoader.i
+	@echo ... src/graphics/asset_loader/ModelLoader.s
+	@echo ... src/graphics/asset_loader/PrimitiveMesh.obj
+	@echo ... src/graphics/asset_loader/PrimitiveMesh.i
+	@echo ... src/graphics/asset_loader/PrimitiveMesh.s
+	@echo ... src/input/InputMapper.obj
+	@echo ... src/input/InputMapper.i
+	@echo ... src/input/InputMapper.s
+	@echo ... src/main.obj
+	@echo ... src/main.i
+	@echo ... src/main.s
+	@echo ... src/scene/SceneFrameBuffer.obj
+	@echo ... src/scene/SceneFrameBuffer.i
+	@echo ... src/scene/SceneFrameBuffer.s
+	@echo ... src/scripting/ScriptEngine.obj
+	@echo ... src/scripting/ScriptEngine.i
+	@echo ... src/scripting/ScriptEngine.s
+	@echo ... src/ui/imgui/AssetBrowser.obj
+	@echo ... src/ui/imgui/AssetBrowser.i
+	@echo ... src/ui/imgui/AssetBrowser.s
+	@echo ... src/ui/imgui/Editor.obj
+	@echo ... src/ui/imgui/Editor.i
+	@echo ... src/ui/imgui/Editor.s
+	@echo ... src/ui/imgui/EditorGrid.obj
+	@echo ... src/ui/imgui/EditorGrid.i
+	@echo ... src/ui/imgui/EditorGrid.s
+	@echo ... src/ui/imgui/EditorHierarchy.obj
+	@echo ... src/ui/imgui/EditorHierarchy.i
+	@echo ... src/ui/imgui/EditorHierarchy.s
+	@echo ... src/ui/imgui/EditorInspector.obj
+	@echo ... src/ui/imgui/EditorInspector.i
+	@echo ... src/ui/imgui/EditorInspector.s
+	@echo ... src/ui/imgui/EditorProject.obj
+	@echo ... src/ui/imgui/EditorProject.i
+	@echo ... src/ui/imgui/EditorProject.s
+	@echo ... src/ui/imgui/EditorViewport.obj
+	@echo ... src/ui/imgui/EditorViewport.i
+	@echo ... src/ui/imgui/EditorViewport.s
+	@echo ... src/ui/imgui/GameViewport.obj
+	@echo ... src/ui/imgui/GameViewport.i
+	@echo ... src/ui/imgui/GameViewport.s
 .PHONY : help
 
 
@@ -484,6 +1294,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P "C:\Projetos\Github Projects\fractal-engine\build\CMakeFiles\VerifyGlobs.cmake"
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles\Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

@@ -1,0 +1,156 @@
+#include "GameViewport.hpp"
+#include "EditorIcons.hpp"
+#include "EditorTheme.hpp"
+#include <imgui.h>
+#include <glad/glad.h>
+#include <cstdio>
+
+void GameViewport::Init(int width, int height)
+{
+    FramebufferSpec spec{ width, height };
+    m_FBO.Init(spec);
+}
+
+void GameViewport::BindFramebuffer()
+{
+    // Aplica resize pendente ANTES de renderizar — evita frame preto no resize
+    if (m_PendingW > 0 && m_PendingH > 0)
+    {
+        m_FBO.Resize(m_PendingW, m_PendingH);
+        m_PendingW = 0;
+        m_PendingH = 0;
+    }
+    m_FBO.Bind();
+    glClearColor(0.05f, 0.05f, 0.06f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+}
+
+void GameViewport::UnbindFramebuffer()
+{
+    m_FBO.Unbind();
+}
+
+void GameViewport::Begin(bool isPlaying, bool isPaused,
+                         std::function<void()> onPlay,
+                         std::function<void()> onPause,
+                         std::function<void()> onStop)
+{
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, { 0.0f, 0.0f });
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, { 0.05f, 0.05f, 0.06f, 1.0f });
+    const bool visible = ImGui::Begin(ICON_FA_GAMEPAD "  Game###Game");
+    ImGui::PopStyleColor();
+    ImGui::PopStyleVar();
+
+    m_Hovered = visible && ImGui::IsWindowHovered();
+    if (!visible) return;
+
+    // Resize
+    ImVec2 avail = ImGui::GetContentRegionAvail();
+    if (avail.x < 4.0f) avail.x = 4.0f;
+    if (avail.y < 4.0f) avail.y = 4.0f;
+
+    if ((int)avail.x != m_FBO.GetWidth() || (int)avail.y != m_FBO.GetHeight())
+    {
+        m_PendingW = (int)avail.x;
+        m_PendingH = (int)avail.y;
+        m_Size     = avail;
+    }
+
+    // Imagem do FBO
+    const ImVec2 imagePos = ImGui::GetCursorScreenPos();
+    ImGui::Image(
+        (ImTextureID)(intptr_t)m_FBO.GetColorAttachment(),
+        avail, { 0, 1 }, { 1, 0 }
+    );
+
+    ImDrawList* dl   = ImGui::GetWindowDrawList();
+    ImVec2      wPos = ImGui::GetWindowPos();
+    ImVec2      wSz  = ImGui::GetWindowSize();
+
+    // ── Borda colorida quando playing ─────────────────────────────────────────
+    if (isPlaying)
+    {
+        ImU32 borderCol = isPaused
+            ? IM_COL32(200, 150, 0,   200)
+            : IM_COL32(40,  130, 240, 200);
+        dl->AddRect(wPos, { wPos.x + wSz.x, wPos.y + wSz.y },
+                    borderCol, 0.0f, 0, 2.5f);
+    }
+
+    // ── Botões centralizados no topo ──────────────────────────────────────────
+    // Desenhados dentro da própria janela "Game". Antes eram uma janela solta
+    // posicionada por cima, que continuava visível (e clicável) sobre a Scene
+    // quando a aba Game estava escondida.
+    const float btnW  = 34.0f;
+    const float btnH  = 26.0f;
+    const float gap   = 4.0f;
+    const float pad   = 5.0f;
+    const float barW  = btnW * 3.0f + gap * 2.0f + pad * 2.0f;
+    const float barH  = btnH + pad * 2.0f;
+    const ImVec2 barMin = { imagePos.x + (avail.x - barW) * 0.5f, imagePos.y + 8.0f };
+
+    dl->AddRectFilled(barMin, { barMin.x + barW, barMin.y + barH }, IM_COL32(26, 26, 31, 235), 6.0f);
+    ImGui::SetCursorScreenPos({ barMin.x + pad, barMin.y + pad });
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, { gap, 0.0f });
+
+    // ── Play / Stop ───────────────────────────────────────────────────────────
+    ImGui::PushStyleColor(ImGuiCol_Button,
+        isPlaying ? ImVec4{ 0.70f, 0.15f, 0.15f, 1.0f } : EditorTheme::Color::Accent);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered,
+        isPlaying ? ImVec4{ 0.90f, 0.25f, 0.25f, 1.0f } : EditorTheme::Color::AccentHover);
+    if (ImGui::Button(isPlaying ? ICON_FA_STOP "##gStop" : ICON_FA_PLAY "##gPlay", { btnW, btnH }))
+        if (onPlay) onPlay();
+    ImGui::PopStyleColor(2);
+    ImGui::SetItemTooltip(isPlaying ? "Stop (Ctrl+P)" : "Play (Ctrl+P)");
+    ImGui::SameLine();
+
+    // ── Pause ─────────────────────────────────────────────────────────────────
+    ImGui::BeginDisabled(!isPlaying);
+    ImGui::PushStyleColor(ImGuiCol_Button,
+        isPaused ? EditorTheme::Color::Warning : EditorTheme::Color::BgPanel);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
+    if (ImGui::Button(ICON_FA_PAUSE "##gPause", { btnW, btnH }))
+        if (onPause) onPause();
+    ImGui::PopStyleColor(2);
+    ImGui::SetItemTooltip(isPaused ? "Resume" : "Pause");
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+
+    // ── Step ──────────────────────────────────────────────────────────────────
+    ImGui::BeginDisabled(!isPlaying || !isPaused);
+    ImGui::PushStyleColor(ImGuiCol_Button,        EditorTheme::Color::BgPanel);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, EditorTheme::Color::BgHover);
+    if (ImGui::Button(ICON_FA_FORWARD_STEP "##gStep", { btnW, btnH }))
+        if (onStop) onStop();   // reutilizado como Step
+    ImGui::PopStyleColor(2);
+    ImGui::SetItemTooltip("Avança um frame");
+    ImGui::EndDisabled();
+
+    ImGui::PopStyleVar();
+
+    // ── Mensagem quando parado ────────────────────────────────────────────────
+    if (!isPlaying)
+    {
+        const char* hint = "Pressione Play para iniciar";
+        ImVec2 tsz = ImGui::CalcTextSize(hint);
+        dl->AddText(
+            { wPos.x + (wSz.x - tsz.x) * 0.5f,
+              wPos.y + (wSz.y - tsz.y) * 0.5f },
+            IM_COL32(70, 70, 85, 220), hint
+        );
+    }
+
+    // ── Resolução no canto inferior direito ───────────────────────────────────
+    char resBuf[32];
+    snprintf(resBuf, sizeof(resBuf), "%.0f x %.0f", avail.x, avail.y);
+    ImVec2 rsz = ImGui::CalcTextSize(resBuf);
+    dl->AddText(
+        { wPos.x + wSz.x - rsz.x - 8.0f, wPos.y + wSz.y - rsz.y - 6.0f },
+        IM_COL32(60, 60, 75, 180), resBuf
+    );
+}
+
+void GameViewport::End()
+{
+    ImGui::End();
+}

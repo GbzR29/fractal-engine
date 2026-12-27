@@ -1,10 +1,15 @@
-#include "fractal_engine/core/Program.h"
+#include "Application.hpp"
 
-/**
- * @brief Application entry point.
- */
-int main()
+int main(int argc, char** argv)
 {
-    Init_Program();
+    Application app;
+
+    // FractalEngine.exe [pasta-do-projeto]  abre o projeto direto, sem o Project Manager
+    if (!app.Init(argc, argv))
+        return -1;
+
+    app.Run();
+    app.Shutdown();
+
     return 0;
 }

@@ -1,150 +1,108 @@
-#include "fractal_engine/core/Window.h"
+#include "Window.hpp"
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
 #include <iostream>
 
-namespace fractal_engine::core {
-
-/**
- * @brief Constructs a new Window instance.
- */
-Window::Window(int width, int height, const char* title)
-    : window(nullptr), width(width), height(height), title(title)
+bool Window::Init(const WindowProps& props)
 {
-}
+    m_Props = props;
 
-/**
- * @brief Destroys the window and terminates GLFW.
- */
-Window::~Window()
-{
-    if (window)
-        glfwDestroyWindow(window);
+    glfwSetErrorCallback(ErrorCallback);
 
-    glfwTerminate();
-}
-
-/**
- * @brief Initializes GLFW, GLAD, and the OpenGL context.
- */
-bool Window::init()
-{
     if (!glfwInit())
     {
-        std::cerr << "Failed to initialize GLFW" << std::endl;
+        std::cerr << "[Window] Falha ao inicializar o GLFW.\n";
         return false;
     }
 
+    // ── Hints OpenGL ────────────────────────────────────────────────────────
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE); // começa invisível para centralizar antes de exibir
+#ifdef __APPLE__
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+#endif
 
-    window = glfwCreateWindow(width, height, title, nullptr, nullptr);
+    // ── Criar janela ────────────────────────────────────────────────────────
+    m_Window = glfwCreateWindow(
+        m_Props.Width, m_Props.Height,
+        m_Props.Title.c_str(),
+        nullptr, nullptr
+    );
 
-    if (!window)
+    if (!m_Window)
     {
-        std::cerr << "Failed to create GLFW window" << std::endl;
+        std::cerr << "[Window] Falha ao criar a janela GLFW.\n";
         glfwTerminate();
         return false;
     }
 
-    GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
-    centerWindow(primaryMonitor);
+    // ── Centralizar na tela ──────────────────────────────────────────────────
+    GLFWmonitor*       monitor = glfwGetPrimaryMonitor();
+    const GLFWvidmode* mode    = glfwGetVideoMode(monitor);
 
-    glfwMakeContextCurrent(window);
-
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+    if (monitor && mode)
     {
-        std::cerr << "Failed to initialize GLAD" << std::endl;
+        int posX = (mode->width  - m_Props.Width)  / 2;
+        int posY = (mode->height - m_Props.Height) / 2;
+        glfwSetWindowPos(m_Window, posX, posY);
+    }
+
+    glfwShowWindow(m_Window); // agora exibe já na posição certa
+
+    glfwMakeContextCurrent(m_Window);
+
+    // ── Carregar GLAD ───────────────────────────────────────────────────────
+    if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
+    {
+        std::cerr << "[Window] Falha ao inicializar o GLAD.\n";
         return false;
     }
 
-    glEnable(GL_DEPTH_TEST);
+    // ── Viewport & callbacks ─────────────────────────────────────────────────
+    glViewport(0, 0, m_Props.Width, m_Props.Height);
+    glfwSetFramebufferSizeCallback(m_Window, FramebufferSizeCallback);
 
-    glfwSetWindowUserPointer(window, this);
+    SetVSync(m_Props.VSync);
 
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-    glfwSetCursorPosCallback(window, mouse_callback);
-    glfwSetKeyCallback(window, key_callback);
-
-    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-
+    std::cout << "[Window] OpenGL " << glGetString(GL_VERSION) << "\n";
     return true;
 }
 
-/**
- * @brief Centers the window on the selected monitor.
- */
-void Window::centerWindow(GLFWmonitor* monitor)
+void Window::Shutdown()
 {
-    const GLFWvidmode* mode = glfwGetVideoMode(monitor);
-
-    int monitorX, monitorY;
-    glfwGetMonitorPos(monitor, &monitorX, &monitorY);
-
-    int posX = monitorX + (mode->width - width) / 2;
-    int posY = monitorY + (mode->height - height) / 2;
-
-    glfwSetWindowPos(window, posX, posY);
+    if (m_Window)
+    {
+        glfwDestroyWindow(m_Window);
+        m_Window = nullptr;
+    }
 }
 
-/**
- * @brief Handles framebuffer resize events.
- */
-void Window::framebuffer_size_callback(GLFWwindow* window, int width, int height)
+void Window::SwapBuffers()
+{
+    glfwSwapBuffers(m_Window);
+}
+
+bool Window::ShouldClose() const
+{
+    return glfwWindowShouldClose(m_Window);
+}
+
+void Window::SetVSync(bool enabled)
+{
+    m_Props.VSync = enabled;
+    glfwSwapInterval(enabled ? 1 : 0);
+}
+
+// ── Callbacks ────────────────────────────────────────────────────────────────
+
+void Window::FramebufferSizeCallback(GLFWwindow* /*window*/, int width, int height)
 {
     glViewport(0, 0, width, height);
 }
 
-/**
- * @brief Handles mouse movement input.
- */
-void Window::mouse_callback(GLFWwindow* window, double xpos, double ypos)
+void Window::ErrorCallback(int error, const char* description)
 {
-    Window* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
-    self->input.onMouseMove(xpos, ypos);
-    std::cout << "Mouse move: " << xpos << " " << ypos << std::endl;
+    std::cerr << "[GLFW Error " << error << "] " << description << "\n";
 }
-
-/**
- * @brief Handles keyboard input.
- */
-void Window::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
-{
-    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
-    {
-        glfwSetWindowShouldClose(window, true);
-    }
-}
-
-/**
- * @brief Checks whether the window should close.
- */
-bool Window::shouldClose() const
-{
-    return glfwWindowShouldClose(window);
-}
-
-/**
- * @brief Swaps rendering buffers.
- */
-void Window::swapBuffers()
-{
-    glfwSwapBuffers(window);
-}
-
-/**
- * @brief Polls events from the system.
- */
-void Window::pollEvents()
-{
-    glfwPollEvents();
-}
-
-/**
- * @brief Returns the native GLFW window.
- */
-GLFWwindow* Window::getNativeWindow() const
-{
-    return window;
-}
-
-} // namespace fractal_engine::core

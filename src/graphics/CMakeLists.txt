@@ -1,22 +1,29 @@
-# =====================
-# Graphics Module
-# =====================
-add_library(FractalEngine_Graphics STATIC)
+# src/graphics/CMakeLists.txt
 
-target_sources(FractalEngine_Graphics PRIVATE
-    Camera.cpp
-    Framebuffer.cpp
+set(FE_GRAPHICS_ASSET_LOADER
+    asset_loader/Mesh.cpp
+    asset_loader/Model.cpp
+    asset_loader/Animation.cpp
+    asset_loader/AssetLoader.cpp
+    asset_loader/AssetManager.cpp
+    asset_loader/PrimitiveMesh.cpp
+)
+
+if (FE_USE_ASSIMP)
+    list(APPEND FE_GRAPHICS_ASSET_LOADER asset_loader/ModelLoader.cpp)
+else()
+    list(APPEND FE_GRAPHICS_ASSET_LOADER asset_loader/ModelLoaderDisabled.cpp)
+endif()
+
+target_sources(FractalEngineLib PRIVATE
+    EditorCamera.cpp
     Material.cpp
     Shader.cpp
-    ShaderProgram.cpp
+    SceneRenderer.cpp
+    SkyRenderer.cpp
     Texture.cpp
     TextureLoader.cpp
+    ViewportPanel.cpp
+    GLUtils.cpp
+    ${FE_GRAPHICS_ASSET_LOADER}
 )
-
-target_include_directories(FractalEngine_Graphics PUBLIC
-    ${CMAKE_SOURCE_DIR}/include/fractal_engine/graphics
-)
-
-if(MINGW OR UNIX)
-    target_compile_options(FractalEngine_Graphics PRIVATE -Wall -Wextra)
-endif()

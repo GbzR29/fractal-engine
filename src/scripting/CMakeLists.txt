@@ -1,18 +1,5 @@
-# =====================
-# Scripting Module
-# =====================
-add_library(FractalEngine_Scripting STATIC)
+# src/scripting/CMakeLists.txt
 
-target_sources(FractalEngine_Scripting PRIVATE
-    LuaBinding.cpp
-    ScriptContext.cpp
-    ScriptEngine.cpp
-)
-
-target_include_directories(FractalEngine_Scripting PUBLIC
-    ${CMAKE_SOURCE_DIR}/include/fractal_engine/scripting
-)
-
-if(MINGW OR UNIX)
-    target_compile_options(FractalEngine_Scripting PRIVATE -Wall -Wextra)
-endif()
+# Sempre compilado: com FE_ENABLE_LUA=OFF o arquivo vira stubs (#ifdef interno),
+# e o Application continua linkando LuaScriptEngine.
+target_sources(FractalEngineLib PRIVATE ScriptEngine.cpp)
